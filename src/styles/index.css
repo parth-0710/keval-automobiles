@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  /* Keval Automobiles Brand Palette (derived from the verified visiting card) */
+  --color-navy-950: #0B1224;
+  --color-navy-900: #0F172A;
+  --color-navy-800: #172554;
+  --color-royal-700: #1E287A;
+  --color-brand-600: #3E66D4;
+  --color-brand-500: #557CE0;
+  --color-brand-100: #E8EEFC;
+  --color-brand-50: #F3F6FD;
+
+  /* Industrial Terracotta / Orange Accent from KA monogram */
+  --color-accent-600: #C85E2A;
+  --color-accent-500: #E07842;
+  --color-accent-400: #EA9365;
+  --color-accent-100: #FCEBE2;
+  --color-accent-50: #FEF6F1;
+
+  /* Neutrals */
+  --color-surface: #FFFFFF;
+  --color-canvas: #F8FAFC;
+  --color-studio: #E6EBEF;
+
+  /* WhatsApp Action Tokens */
+  --color-whatsapp-600: #15803D;
+  --color-whatsapp-500: #1CA350;
+  --color-whatsapp-400: #25D366;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-navy-900);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Focus ring accessibility */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle engineering grid pattern for dark hero/CTA surfaces */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Light blueprint grid for neutral showcase banners */
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-subtle {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

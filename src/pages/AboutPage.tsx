@@ -1,0 +1,265 @@
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  Handshake,
+  Layers,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+  Wrench,
+} from 'lucide-react';
+import heroParts from '../assets/hero-parts.jpg';
+import { businessInfo } from '../data/business';
+import { categories } from '../data/categories';
+import { SectionHeading } from '../components/SectionHeading';
+import { PageMeta } from '../components/PageMeta';
+import { formatDisplayPhoneWithCode, formatTelHref } from '../utils/format';
+import { buildWhatsAppUrl, getGeneralEnquiryMessage } from '../utils/whatsapp';
+
+const values = [
+  {
+    icon: ShieldCheck,
+    title: 'Part Verification First',
+    description:
+      'We focus on clear communication around vehicle make, model, variant, and part references so buyers receive the right fitment information before ordering.',
+  },
+  {
+    icon: Handshake,
+    title: 'Transparent Wholesale Trade',
+    description:
+      'Direct contact with Keval Trivedi and Jitendra Trivedi keeps quotes, availability checks, and repeat wholesale ordering straightforward.',
+  },
+  {
+    icon: Layers,
+    title: 'Multi-Category Coverage',
+    description:
+      'From routine service filters and brake pads to clutch assemblies, suspension parts, electricals, cooling, and body spares — enquire across categories in one place.',
+  },
+  {
+    icon: MessageCircle,
+    title: 'Practical Digital Enquiry',
+    description:
+      'Skip long forms. Send part names, numbers, or photos straight through WhatsApp or call us directly during business hours.',
+  },
+];
+
+const buyerGroups = [
+  {
+    icon: Building2,
+    title: 'Spare Parts Retailers & Dealers',
+    text: 'Counter-ready wholesale sourcing for shops replenishing fast-moving passenger car spare parts.',
+  },
+  {
+    icon: Wrench,
+    title: 'Garages, Workshops & Mechanics',
+    text: 'Reliable part enquiry support for periodic maintenance, mechanical repairs, and overhaul jobs.',
+  },
+  {
+    icon: CheckCircle2,
+    title: 'Bulk & Repeat Trade Buyers',
+    text: 'Simple direct-desk coordination for recurring wholesale orders and multi-category requirement lists.',
+  },
+];
+
+export function AboutPage() {
+  const whatsappHref = buildWhatsAppUrl(getGeneralEnquiryMessage());
+
+  return (
+    <>
+      <PageMeta
+        title="About Us | Keval Automobiles — Car Spare Parts Wholesaler, Rajkot"
+        description="Learn about Keval Automobiles, a wholesale supplier for all car spare parts located at Atul Commercial Complex, Gondal Road, Rajkot."
+      />
+
+      {/* Page Header */}
+      <section className="relative overflow-hidden bg-navy-950 text-white py-14 sm:py-20">
+        <div className="absolute inset-0">
+          <img
+            src={heroParts}
+            alt="Automotive spare parts assortment at Keval Automobiles"
+            className="h-full w-full object-cover opacity-35"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/90 to-navy-950/75" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-accent-400 mb-3">
+              <span className="inline-block w-5 h-0.5 bg-accent-400" />
+              About Our Business
+            </div>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+              About {businessInfo.name}
+            </h1>
+            <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+              {businessInfo.tagline}. Operating from Atul Commercial Complex on Gondal Road,
+              Rajkot, we supply wholesale automotive spare parts to trade buyers with direct,
+              reliable service.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Introduction */}
+      <section className="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-7 space-y-5 text-slate-600 leading-relaxed">
+              <SectionHeading
+                eyebrow="Who We Are"
+                title="Dedicated Wholesale Car Spare Parts Supplier in Rajkot"
+              />
+              <p>
+                <strong className="text-navy-900">{businessInfo.name}</strong> is an automobile
+                spare parts wholesale business situated at{' '}
+                <strong className="text-navy-900">
+                  {businessInfo.address.full.replace(/\.$/, '')}
+                </strong>{' '}
+                &mdash; in the Gondal Road commercial corridor serving Rajkot&apos;s automotive
+                trade.
+              </p>
+              <p>
+                We built this website to make it simple for retailers, garages, workshops,
+                mechanics, and wholesale buyers to explore the spare part categories we handle,
+                reference common parts, and reach our counter immediately through phone call or
+                WhatsApp.
+              </p>
+              <p>
+                Because live stock, brand choices, and exact fitment vary by car make, model, and
+                variant, every enquiry is handled directly by our contacts — ensuring you get
+                accurate information before confirming an order.
+              </p>
+            </div>
+
+            {/* Verified Business Card Summary */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl bg-navy-900 text-white p-6 sm:p-8 shadow-lg">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-400">
+                  Verified Business Details
+                </p>
+                <h2 className="mt-2 text-2xl font-extrabold">{businessInfo.name}</h2>
+                <p className="mt-1 text-sm text-slate-300">{businessInfo.tagline}</p>
+
+                <div className="mt-6 space-y-4 border-t border-white/15 pt-5 text-sm">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="h-4 w-4 text-accent-400 shrink-0 mt-1" />
+                    <span className="text-slate-200 leading-relaxed">
+                      {businessInfo.address.full}
+                    </span>
+                  </div>
+
+                  {businessInfo.contacts.map((person) => (
+                    <div key={person.name} className="space-y-1.5">
+                      <p className="font-bold text-white">{person.name}</p>
+                      <div className="flex flex-wrap gap-2 tabular-nums">
+                        {person.phones.map((phone) => (
+                          <a
+                            key={phone}
+                            href={formatTelHref(phone)}
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-semibold text-white transition-colors"
+                          >
+                            <Phone className="h-3.5 w-3.5 text-accent-400" />
+                            <span>{formatDisplayPhoneWithCode(phone)}</span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white px-5 py-3 text-sm font-bold transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Start WhatsApp Enquiry</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="py-16 sm:py-20 bg-canvas">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <SectionHeading
+            eyebrow="Our Commitment"
+            title="How We Support Our Wholesale Buyers"
+            align="center"
+          />
+
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {values.map(({ icon: Icon, title, description }) => (
+              <div
+                key={title}
+                className="rounded-xl bg-white border border-slate-200 p-6 shadow-xs"
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-50 text-accent-600 border border-accent-100">
+                  <Icon className="h-6 w-6" />
+                </div>
+                <h3 className="mt-5 text-lg font-bold text-navy-900">{title}</h3>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Who We Serve & Category Scope */}
+      <section className="py-16 sm:py-20 bg-white border-t border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div>
+              <SectionHeading
+                eyebrow="Wholesale Focus"
+                title="Who We Work With"
+                description="Our supply process is designed for repeat trade customers who value clarity, speed, and dependable communication."
+              />
+              <div className="mt-8 space-y-4">
+                {buyerGroups.map(({ icon: Icon, title, text }) => (
+                  <div
+                    key={title}
+                    className="flex items-start gap-4 rounded-xl border border-slate-200 bg-canvas p-5"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-royal-700 border border-brand-100">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-navy-900">{title}</h3>
+                      <p className="mt-1 text-sm text-slate-600 leading-relaxed">{text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <SectionHeading
+                eyebrow="Supply Scope"
+                title="Categories We Cover"
+                description="Enquire across any of these nine passenger car spare parts categories."
+              />
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {categories.map((cat) => (
+                  <Link
+                    key={cat.id}
+                    to={`/products?category=${cat.id}`}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 hover:border-brand-500 bg-white px-4 py-3.5 text-sm font-semibold text-navy-900 hover:text-royal-700 transition-colors"
+                  >
+                    <span>{cat.name}</span>
+                    <ArrowRight className="h-4 w-4 text-accent-500 shrink-0" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,182 @@
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
+import { businessInfo } from '../data/business';
+import { formatDisplayPhoneWithCode, formatTelHref } from '../utils/format';
+import { buildWhatsAppUrl, getGeneralEnquiryMessage } from '../utils/whatsapp';
+
+const navLinks = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/products', label: 'Catalogue' },
+  { to: '/brands', label: 'Brands' },
+  { to: '/about', label: 'About Us' },
+  { to: '/contact', label: 'Contact' },
+];
+
+export function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const whatsappHref = buildWhatsAppUrl(getGeneralEnquiryMessage());
+
+  return (
+    <header
+      className={`sticky top-0 z-50 w-full transition-all duration-200 ${
+        scrolled
+          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200'
+          : 'bg-white border-b border-slate-200/80'
+      }`}
+    >
+      {/* Top Utility Strip (Desktop) */}
+      <div className="hidden lg:block bg-navy-900 text-slate-300 text-xs">
+        <div className="max-w-7xl mx-auto px-6 h-9 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4 truncate">
+            <span className="truncate">{businessInfo.address.full}</span>
+          </div>
+          <div className="flex items-center gap-5 shrink-0 tabular-nums">
+            <a
+              href={formatTelHref(businessInfo.contacts[0].phones[0])}
+              className="hover:text-white transition-colors inline-flex items-center gap-1.5"
+            >
+              <Phone className="h-3.5 w-3.5 text-accent-400" />
+              <span>{businessInfo.contacts[0].name}: {formatDisplayPhoneWithCode(businessInfo.contacts[0].phones[0])}</span>
+            </a>
+            <span className="text-slate-600">|</span>
+            <a
+              href={formatTelHref(businessInfo.contacts[1].phones[0])}
+              className="hover:text-white transition-colors inline-flex items-center gap-1.5"
+            >
+              <span>{businessInfo.contacts[1].name}: {formatDisplayPhoneWithCode(businessInfo.contacts[1].phones[0])}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Nav Bar */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-[74px] flex items-center justify-between gap-2 sm:gap-4">
+        <Link to="/" className="min-w-0 shrink focus-visible:outline-offset-4" aria-label="Keval Automobiles Home">
+          <BrandLogo variant="light" />
+        </Link>
+
+        {/* Desktop Links */}
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
+          {navLinks.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                `px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                  isActive
+                    ? 'text-royal-700 bg-brand-50'
+                    : 'text-slate-700 hover:text-royal-700 hover:bg-slate-50'
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Desktop CTAs */}
+        <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          <a
+            href={formatTelHref(businessInfo.primaryPhone)}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-navy-900 hover:border-brand-500 hover:text-royal-700 text-sm font-semibold transition-colors tabular-nums"
+          >
+            <Phone className="h-4 w-4 text-accent-600" />
+            <span className="hidden xl:inline">{formatDisplayPhoneWithCode(businessInfo.primaryPhone)}</span>
+            <span className="xl:hidden">Call Now</span>
+          </a>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white text-sm font-semibold shadow-sm transition-colors"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>WhatsApp</span>
+          </a>
+        </div>
+
+        {/* Mobile Actions */}
+        <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp Enquiry"
+            className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-lg bg-whatsapp-600 text-white"
+          >
+            <MessageCircle className="h-5 w-5" />
+          </a>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            className="inline-flex items-center justify-center h-10 w-10 rounded-lg border border-slate-200 text-navy-900 hover:bg-slate-50 transition-colors"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden border-t border-slate-200 bg-white shadow-xl">
+          <nav className="max-w-7xl mx-auto px-4 py-4 space-y-1" aria-label="Mobile navigation">
+            {navLinks.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `block px-4 py-3 rounded-lg text-base font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-brand-50 text-royal-700'
+                      : 'text-slate-700 hover:bg-slate-50'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+
+            <div className="pt-4 mt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a
+                href={formatTelHref(businessInfo.primaryPhone)}
+                className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-navy-900 text-white font-semibold text-sm tabular-nums"
+              >
+                <Phone className="h-4 w-4 text-accent-400" />
+                <span>Call {formatDisplayPhoneWithCode(businessInfo.primaryPhone)}</span>
+              </a>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-whatsapp-600 text-white font-semibold text-sm"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>WhatsApp Enquiry</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
