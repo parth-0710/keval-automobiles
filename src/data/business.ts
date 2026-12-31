@@ -49,7 +49,7 @@ export const businessInfo: BusinessInfo = {
     'https://www.google.com/maps/dir/?api=1&destination=22.2848417,70.799437',
   hours: [
     { day: 'Monday – Saturday', hours: '9:00 AM – 7:00 PM' },
-    { day: 'Sunday', hours: '9:00 AM – 1:00 AM*' },
+    { day: 'Sunday', hours: 'Closed' },
   ],
   googleRating: 5.0,
   googleReviewCount: 1,

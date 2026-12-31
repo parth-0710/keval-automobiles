@@ -152,22 +152,16 @@ export default function ContactPage() {
                   <div className="flex-1">
                     <h2 className="text-base font-bold text-navy-900">Business Hours</h2>
                     {businessInfo.hours && businessInfo.hours.length > 0 ? (
-                      <>
-                        <dl className="mt-3 space-y-1.5 text-sm">
-                          {businessInfo.hours.map((entry) => (
-                            <div key={entry.day} className="flex justify-between gap-4">
-                              <dt className="text-slate-600">{entry.day}</dt>
-                              <dd className="font-semibold text-navy-900 tabular-nums">
-                                {entry.hours}
-                              </dd>
-                            </div>
-                          ))}
-                        </dl>
-                        <p className="mt-2.5 text-xs text-slate-500 leading-relaxed">
-                          *Sunday is listed as 9:00 AM–1:00 AM on Google Maps. Please call before
-                          visiting on Sunday to confirm live timings.
-                        </p>
-                      </>
+                      <dl className="mt-3 space-y-1.5 text-sm">
+                        {businessInfo.hours.map((entry) => (
+                          <div key={entry.day} className="flex justify-between gap-4">
+                            <dt className="text-slate-600">{entry.day}</dt>
+                            <dd className="font-semibold text-navy-900 tabular-nums">
+                              {entry.hours}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
                     ) : (
                       <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
                         Please check live timings on our{' '}
