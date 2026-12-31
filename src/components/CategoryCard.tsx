@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
-import type { ProductCategory } from '../types';
+import type { ProductCategory } from '@/types';
 
 interface CategoryCardProps {
   category: ProductCategory;
@@ -10,15 +11,16 @@ interface CategoryCardProps {
 export function CategoryCard({ category, count }: CategoryCardProps) {
   return (
     <Link
-      to={`/products?category=${category.id}`}
+      href={`/products?category=${category.id}`}
       className="group flex flex-col overflow-hidden rounded-xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-brand-500/40 transition-all duration-250"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-studio">
-        <img
+        <Image
           src={category.image}
           alt={`${category.name} wholesale spare parts at Keval Automobiles`}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {typeof count === 'number' && (
           <span className="absolute top-3 right-3 rounded-md bg-navy-900/80 backdrop-blur-xs px-2.5 py-1 text-[11px] font-semibold text-white tabular-nums">

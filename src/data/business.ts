@@ -1,4 +1,4 @@
-import type { BusinessInfo } from '../types';
+import type { BusinessInfo } from '@/types';
 
 /**
  * SINGLE SOURCE OF TRUTH for Keval Automobiles verified business information.
@@ -37,6 +37,10 @@ export const businessInfo: BusinessInfo = {
     postalCode: '360 002',
     country: 'India',
     full: 'Shop-118, First Floor, Atul Commercial Complex, Gondal Road, Opp. Bombay Hotel, Vijay Plot, Bhakti Nagar, Rajkot - 360 002.',
+  },
+  coordinates: {
+    latitude: 22.2848417,
+    longitude: 70.799437,
   },
   googleBusinessUrl: 'https://share.google/Q7MNQIHdjFHF9tYfX',
   googleMapsEmbedUrl:

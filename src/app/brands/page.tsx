@@ -1,27 +1,52 @@
-import { Link } from 'react-router-dom';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ArrowRight, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
-import { verifiedBrands } from '../data/brands';
-import { businessInfo } from '../data/business';
-import { SectionHeading } from '../components/SectionHeading';
-import { PageMeta } from '../components/PageMeta';
-import { formatDisplayPhoneWithCode, formatTelHref } from '../utils/format';
-import { buildWhatsAppUrl, getGeneralEnquiryMessage } from '../utils/whatsapp';
+import { verifiedBrands } from '@/data/brands';
+import { businessInfo } from '@/data/business';
+import { SectionHeading } from '@/components/SectionHeading';
+import { TrackedLink } from '@/components/TrackedLink';
+import { JsonLd } from '@/components/JsonLd';
+import { formatDisplayPhoneWithCode, formatTelHref } from '@/lib/format';
+import { buildWhatsAppUrl, getGeneralEnquiryMessage } from '@/lib/whatsapp';
+import { createPageMetadata, getBreadcrumbSchema } from '@/lib/seo';
 
-export function BrandsPage() {
+export const metadata: Metadata = createPageMetadata({
+  title: 'Brands We Deal In',
+  description:
+    'Verified automotive spare parts brands shown in Keval Automobiles shop photos (UNO MINDA, ROKI). Enquire on WhatsApp for brand-specific availability and wholesale pricing in Rajkot.',
+  path: '/brands',
+  keywords: [
+    'UNO MINDA filters Rajkot',
+    'ROKI air filters wholesale',
+    'car spare parts brands Rajkot',
+    'Keval Automobiles brands',
+  ],
+});
+
+export default function BrandsPage() {
   const whatsappHref = buildWhatsAppUrl(
     `Hello ${businessInfo.name}, please confirm which automotive spare parts brands you currently supply in wholesale.`
   );
 
   return (
     <>
-      <PageMeta
-        title="Brands We Deal In | Keval Automobiles Rajkot"
-        description="Check verified automotive spare parts brands confirmed by Keval Automobiles, Rajkot. Enquire on WhatsApp for brand-specific availability and wholesale pricing."
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Brands', path: '/brands' },
+        ])}
       />
 
-      {/* Page Header */}
       <section className="bg-navy-950 text-white bg-tech-grid py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <nav className="flex items-center gap-2 text-xs text-slate-400 mb-5" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-white transition-colors">
+              Home
+            </Link>
+            <span>/</span>
+            <span className="text-slate-200 font-semibold">Brands</span>
+          </nav>
+
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-accent-400 mb-3">
             <span className="inline-block w-5 h-0.5 bg-accent-400" />
             Verified Brands
@@ -56,17 +81,9 @@ export function BrandsPage() {
                     className="rounded-xl bg-white border border-slate-200 p-6 shadow-xs flex flex-col justify-between"
                   >
                     <div>
-                      {brand.logoUrl ? (
-                        <img
-                          src={brand.logoUrl}
-                          alt={`${brand.name} logo`}
-                          className="h-12 w-auto object-contain mb-4"
-                        />
-                      ) : (
-                        <div className="inline-flex items-center rounded-lg bg-brand-50 border border-brand-100 px-3 py-1.5 text-sm font-bold text-royal-700 mb-4">
-                          {brand.category}
-                        </div>
-                      )}
+                      <div className="inline-flex items-center rounded-lg bg-brand-50 border border-brand-100 px-3 py-1.5 text-sm font-bold text-royal-700 mb-4">
+                        {brand.category}
+                      </div>
                       <h2 className="text-xl font-extrabold text-navy-900">{brand.name}</h2>
                       {brand.description && (
                         <p className="mt-2 text-sm text-slate-600 leading-relaxed">
@@ -74,17 +91,18 @@ export function BrandsPage() {
                         </p>
                       )}
                     </div>
-                    <a
+                    <TrackedLink
                       href={buildWhatsAppUrl(
                         `Hello ${businessInfo.name}, I would like to enquire about wholesale availability for ${brand.name} spare parts.`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
+                      tracking={{ kind: 'whatsapp', location: 'brands_card', label: brand.name }}
                       className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-whatsapp-600 hover:text-whatsapp-500 transition-colors"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>Enquire for {brand.name}</span>
-                    </a>
+                    </TrackedLink>
                   </div>
                 ))}
               </div>
@@ -102,33 +120,35 @@ export function BrandsPage() {
                 Keval Automobiles confirms the exact OEM and aftermarket brands carried in stock,
                 they will be published right here.
               </p>
-              <p className="mt-3 text-sm text-slate-500 leading-relaxed">
-                Need to check whether a specific brand or part number is currently available in
-                wholesale? Contact our desk directly.
-              </p>
 
               <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-                <a
+                <TrackedLink
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  tracking={{ kind: 'whatsapp', location: 'brands_empty_cta' }}
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white px-6 py-3.5 text-sm font-bold transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Ask Brand Availability on WhatsApp</span>
-                </a>
-                <a
+                </TrackedLink>
+                <TrackedLink
                   href={formatTelHref(businessInfo.primaryPhone)}
+                  tracking={{
+                    kind: 'phone',
+                    location: 'brands_empty_cta',
+                    phoneNumber: businessInfo.primaryPhone,
+                  }}
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white px-6 py-3.5 text-sm font-bold transition-colors tabular-nums"
                 >
                   <Phone className="h-4 w-4 text-accent-400" />
                   <span>Call {formatDisplayPhoneWithCode(businessInfo.primaryPhone)}</span>
-                </a>
+                </TrackedLink>
               </div>
 
               <div className="mt-8 pt-6 border-t border-slate-100">
                 <Link
-                  to="/products"
+                  href="/products"
                   className="inline-flex items-center gap-1.5 text-sm font-bold text-royal-700 hover:text-accent-600 transition-colors"
                 >
                   <span>Browse spare parts categories</span>
@@ -138,7 +158,6 @@ export function BrandsPage() {
             </div>
           )}
 
-          {/* Extra CTA strip */}
           <div className="mt-12 rounded-2xl bg-navy-900 text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
               <h3 className="text-xl font-bold">Send Your Requirement List Directly</h3>
@@ -146,15 +165,16 @@ export function BrandsPage() {
                 Share vehicle model, year, and part numbers on WhatsApp for wholesale pricing.
               </p>
             </div>
-            <a
+            <TrackedLink
               href={buildWhatsAppUrl(getGeneralEnquiryMessage())}
               target="_blank"
               rel="noopener noreferrer"
+              tracking={{ kind: 'whatsapp', location: 'brands_bottom_banner' }}
               className="shrink-0 inline-flex items-center justify-center gap-2 rounded-lg bg-accent-500 hover:bg-accent-600 text-white px-5 py-3 text-sm font-bold transition-colors"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Open WhatsApp</span>
-            </a>
+            </TrackedLink>
           </div>
         </div>
       </section>

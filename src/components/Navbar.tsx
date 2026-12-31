@@ -1,23 +1,27 @@
+'use client';
+
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { businessInfo } from '../data/business';
-import { formatDisplayPhoneWithCode, formatTelHref } from '../utils/format';
-import { buildWhatsAppUrl, getGeneralEnquiryMessage } from '../utils/whatsapp';
+import { businessInfo } from '@/data/business';
+import { formatDisplayPhoneWithCode, formatTelHref } from '@/lib/format';
+import { buildWhatsAppUrl, getGeneralEnquiryMessage } from '@/lib/whatsapp';
+import { trackPhoneClick, trackWhatsAppClick } from '@/lib/analytics';
 
 const navLinks = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/products', label: 'Catalogue' },
-  { to: '/brands', label: 'Brands' },
-  { to: '/about', label: 'About Us' },
-  { to: '/contact', label: 'Contact' },
+  { href: '/', label: 'Home' },
+  { href: '/products', label: 'Catalogue' },
+  { href: '/brands', label: 'Brands' },
+  { href: '/about', label: 'About Us' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { pathname } = useLocation();
+  const pathname = usePathname();
 
   useEffect(() => {
     setMobileOpen(false);
@@ -31,6 +35,11 @@ export function Navbar() {
   }, []);
 
   const whatsappHref = buildWhatsAppUrl(getGeneralEnquiryMessage());
+
+  const isLinkActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <header
@@ -49,17 +58,23 @@ export function Navbar() {
           <div className="flex items-center gap-5 shrink-0 tabular-nums">
             <a
               href={formatTelHref(businessInfo.contacts[0].phones[0])}
+              onClick={() => trackPhoneClick('header_top_bar', businessInfo.contacts[0].phones[0])}
               className="hover:text-white transition-colors inline-flex items-center gap-1.5"
             >
               <Phone className="h-3.5 w-3.5 text-accent-400" />
-              <span>{businessInfo.contacts[0].name}: {formatDisplayPhoneWithCode(businessInfo.contacts[0].phones[0])}</span>
+              <span>
+                {businessInfo.contacts[0].name}: {formatDisplayPhoneWithCode(businessInfo.contacts[0].phones[0])}
+              </span>
             </a>
             <span className="text-slate-600">|</span>
             <a
               href={formatTelHref(businessInfo.contacts[1].phones[0])}
+              onClick={() => trackPhoneClick('header_top_bar', businessInfo.contacts[1].phones[0])}
               className="hover:text-white transition-colors inline-flex items-center gap-1.5"
             >
-              <span>{businessInfo.contacts[1].name}: {formatDisplayPhoneWithCode(businessInfo.contacts[1].phones[0])}</span>
+              <span>
+                {businessInfo.contacts[1].name}: {formatDisplayPhoneWithCode(businessInfo.contacts[1].phones[0])}
+              </span>
             </a>
           </div>
         </div>
@@ -67,34 +82,40 @@ export function Navbar() {
 
       {/* Main Nav Bar */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-[74px] flex items-center justify-between gap-2 sm:gap-4">
-        <Link to="/" className="min-w-0 shrink focus-visible:outline-offset-4" aria-label="Keval Automobiles Home">
+        <Link
+          href="/"
+          className="min-w-0 shrink focus-visible:outline-offset-4"
+          aria-label="Keval Automobiles Home"
+        >
           <BrandLogo variant="light" />
         </Link>
 
         {/* Desktop Links */}
         <nav className="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
-          {navLinks.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                `px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                  isActive
+          {navLinks.map((item) => {
+            const active = isLinkActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                  active
                     ? 'text-royal-700 bg-brand-50'
                     : 'text-slate-700 hover:text-royal-700 hover:bg-slate-50'
-                }`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Desktop CTAs */}
         <div className="hidden md:flex items-center gap-2.5 shrink-0">
           <a
             href={formatTelHref(businessInfo.primaryPhone)}
+            onClick={() => trackPhoneClick('header_cta', businessInfo.primaryPhone)}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-navy-900 hover:border-brand-500 hover:text-royal-700 text-sm font-semibold transition-colors tabular-nums"
           >
             <Phone className="h-4 w-4 text-accent-600" />
@@ -105,6 +126,7 @@ export function Navbar() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick('header_cta')}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white text-sm font-semibold shadow-sm transition-colors"
           >
             <MessageCircle className="h-4 w-4" />
@@ -118,6 +140,7 @@ export function Navbar() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick('header_mobile_icon')}
             aria-label="WhatsApp Enquiry"
             className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-lg bg-whatsapp-600 text-white"
           >
@@ -139,26 +162,28 @@ export function Navbar() {
       {mobileOpen && (
         <div className="lg:hidden border-t border-slate-200 bg-white shadow-xl">
           <nav className="max-w-7xl mx-auto px-4 py-4 space-y-1" aria-label="Mobile navigation">
-            {navLinks.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  `block px-4 py-3 rounded-lg text-base font-semibold transition-colors ${
-                    isActive
+            {navLinks.map((item) => {
+              const active = isLinkActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`block px-4 py-3 rounded-lg text-base font-semibold transition-colors ${
+                    active
                       ? 'bg-brand-50 text-royal-700'
                       : 'text-slate-700 hover:bg-slate-50'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
 
             <div className="pt-4 mt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <a
                 href={formatTelHref(businessInfo.primaryPhone)}
+                onClick={() => trackPhoneClick('mobile_drawer', businessInfo.primaryPhone)}
                 className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-navy-900 text-white font-semibold text-sm tabular-nums"
               >
                 <Phone className="h-4 w-4 text-accent-400" />
@@ -168,6 +193,7 @@ export function Navbar() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('mobile_drawer')}
                 className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-whatsapp-600 text-white font-semibold text-sm"
               >
                 <MessageCircle className="h-4 w-4" />

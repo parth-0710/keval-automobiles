@@ -1,5 +1,8 @@
+'use client';
+
 import { MessageCircle } from 'lucide-react';
-import { buildWhatsAppUrl, getGeneralEnquiryMessage } from '../utils/whatsapp';
+import { buildWhatsAppUrl, getGeneralEnquiryMessage } from '@/lib/whatsapp';
+import { trackWhatsAppClick } from '@/lib/analytics';
 
 export function FloatingWhatsApp() {
   const href = buildWhatsAppUrl(getGeneralEnquiryMessage());
@@ -9,6 +12,7 @@ export function FloatingWhatsApp() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => trackWhatsAppClick('floating_button')}
       aria-label="Chat with Keval Automobiles on WhatsApp"
       className="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 rounded-full bg-whatsapp-600 hover:bg-whatsapp-500 text-white px-4 py-3 sm:px-5 sm:py-3.5 shadow-lg shadow-navy-950/25 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
     >

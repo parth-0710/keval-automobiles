@@ -1,13 +1,21 @@
-import { businessInfo } from '../data/business';
+import { businessInfo } from '@/data/business';
 
 function normalizeWhatsAppNumber(phone: string): string {
   const clean = phone.replace(/\D/g, '');
   return clean.length === 10 ? `91${clean}` : clean;
 }
 
+/**
+ * Removes control characters and clamps field length before building a WhatsApp URL.
+ */
+export function sanitizeTextInput(value: string, maxLength = 300): string {
+  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, maxLength);
+}
+
 export function buildWhatsAppUrl(message: string, phone = businessInfo.primaryWhatsApp): string {
   const target = normalizeWhatsAppNumber(phone);
-  return `https://wa.me/${target}?text=${encodeURIComponent(message)}`;
+  const safeMessage = sanitizeTextInput(message, 1500);
+  return `https://wa.me/${target}?text=${encodeURIComponent(safeMessage)}`;
 }
 
 export function getGeneralEnquiryMessage(): string {
@@ -33,23 +41,22 @@ export interface ContactEnquiryPayload {
 }
 
 export function buildContactEnquiryMessage(payload: ContactEnquiryPayload): string {
+  const name = sanitizeTextInput(payload.name, 100);
+  const businessName = sanitizeTextInput(payload.businessName, 120);
+  const phone = payload.phone.replace(/[^\d+\s-]/g, '').trim().slice(0, 20);
+  const category = sanitizeTextInput(payload.category, 80);
+  const vehicleDetails = sanitizeTextInput(payload.vehicleDetails, 120);
+  const message = sanitizeTextInput(payload.message, 800);
+
   const lines = [
     `Hello ${businessInfo.name}, I am sending a wholesale enquiry:`,
-    ``,
-    `Name: ${payload.name.trim()}`,
+    '',
+    `Name: ${name}`,
   ];
-  if (payload.businessName.trim()) {
-    lines.push(`Shop / Garage: ${payload.businessName.trim()}`);
-  }
-  lines.push(`Phone: ${payload.phone.trim()}`);
-  if (payload.category.trim()) {
-    lines.push(`Part Category: ${payload.category.trim()}`);
-  }
-  if (payload.vehicleDetails.trim()) {
-    lines.push(`Car Make / Model / Year: ${payload.vehicleDetails.trim()}`);
-  }
-  if (payload.message.trim()) {
-    lines.push(`Requirement: ${payload.message.trim()}`);
-  }
+  if (businessName) lines.push(`Shop / Garage: ${businessName}`);
+  lines.push(`Phone: ${phone}`);
+  if (category) lines.push(`Part Category: ${category}`);
+  if (vehicleDetails) lines.push(`Car Make / Model / Year: ${vehicleDetails}`);
+  if (message) lines.push(`Requirement: ${message}`);
   return lines.join('\n');
 }

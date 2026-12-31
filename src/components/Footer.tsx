@@ -1,25 +1,27 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ExternalLink, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { businessInfo } from '../data/business';
-import { formatDisplayPhoneWithCode, formatTelHref } from '../utils/format';
-import { buildWhatsAppUrl, getGeneralEnquiryMessage } from '../utils/whatsapp';
+import { TrackedLink } from './TrackedLink';
+import { businessInfo } from '@/data/business';
+import { formatDisplayPhoneWithCode, formatTelHref } from '@/lib/format';
+import { buildWhatsAppUrl, getGeneralEnquiryMessage } from '@/lib/whatsapp';
 
 const quickLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/products', label: 'Spare Parts Catalogue' },
-  { to: '/brands', label: 'Brands' },
-  { to: '/about', label: 'About Us' },
-  { to: '/contact', label: 'Contact & Location' },
+  { href: '/', label: 'Home' },
+  { href: '/products', label: 'Spare Parts Catalogue' },
+  { href: '/brands', label: 'Brands' },
+  { href: '/about', label: 'About Us' },
+  { href: '/contact', label: 'Contact & Location' },
+  { href: '/privacy-policy', label: 'Privacy Policy' },
 ];
 
 const categoryShortcuts = [
-  { to: '/products?category=engine-parts', label: 'Engine Parts' },
-  { to: '/products?category=brake-system', label: 'Brake System Parts' },
-  { to: '/products?category=clutch-transmission', label: 'Clutch & Transmission' },
-  { to: '/products?category=suspension-steering', label: 'Suspension & Steering' },
-  { to: '/products?category=electrical-components', label: 'Electrical Components' },
-  { to: '/products?category=filters-lubricants', label: 'Filters & Lubricants' },
+  { href: '/products?category=engine-parts', label: 'Engine Parts' },
+  { href: '/products?category=brake-system', label: 'Brake System Parts' },
+  { href: '/products?category=clutch-transmission', label: 'Clutch & Transmission' },
+  { href: '/products?category=suspension-steering', label: 'Suspension & Steering' },
+  { href: '/products?category=electrical-components', label: 'Electrical Components' },
+  { href: '/products?category=filters-lubricants', label: 'Filters & Lubricants' },
 ];
 
 export function Footer() {
@@ -31,7 +33,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <Link to="/" aria-label="Keval Automobiles Home" className="inline-block">
+            <Link href="/" aria-label="Keval Automobiles Home" className="inline-block">
               <BrandLogo variant="dark" />
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
@@ -39,15 +41,16 @@ export function Footer() {
               spare parts retailers, garages, workshops, mechanics, and wholesale buyers.
             </p>
             <div className="flex flex-wrap gap-2.5">
-              <a
+              <TrackedLink
                 href={buildWhatsAppUrl(getGeneralEnquiryMessage())}
                 target="_blank"
                 rel="noopener noreferrer"
+                tracking={{ kind: 'whatsapp', location: 'footer_cta' }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white text-sm font-semibold transition-colors"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp Now</span>
-              </a>
+              </TrackedLink>
               <a
                 href={businessInfo.googleMapsDirectionsUrl}
                 target="_blank"
@@ -67,9 +70,9 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm">
               {quickLinks.map((item) => (
-                <li key={item.to}>
+                <li key={item.href}>
                   <Link
-                    to={item.to}
+                    href={item.href}
                     className="text-slate-400 hover:text-white transition-colors"
                   >
                     {item.label}
@@ -86,9 +89,9 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm">
               {categoryShortcuts.map((item) => (
-                <li key={item.to}>
+                <li key={item.href}>
                   <Link
-                    to={item.to}
+                    href={item.href}
                     className="text-slate-400 hover:text-white transition-colors"
                   >
                     {item.label}
@@ -126,14 +129,15 @@ export function Footer() {
                   <p className="font-semibold text-white">{person.name}</p>
                   <div className="mt-1 space-y-1 tabular-nums">
                     {person.phones.map((phone) => (
-                      <a
+                      <TrackedLink
                         key={phone}
                         href={formatTelHref(phone)}
+                        tracking={{ kind: 'phone', location: 'footer_contact', phoneNumber: phone }}
                         className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors"
                       >
                         <Phone className="h-3.5 w-3.5 text-accent-400" />
                         <span>{formatDisplayPhoneWithCode(phone)}</span>
-                      </a>
+                      </TrackedLink>
                     ))}
                   </div>
                 </div>

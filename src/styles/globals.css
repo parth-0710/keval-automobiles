@@ -28,9 +28,9 @@
   --color-whatsapp-500: #1CA350;
   --color-whatsapp-400: #25D366;
 
-  /* Typography */
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  /* Typography wired to next/font/google CSS variables */
+  --font-display: var(--font-plus-jakarta-sans), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -48,7 +48,6 @@
     letter-spacing: -0.02em;
   }
 
-  /* Focus ring accessibility */
   :focus-visible {
     outline: 2px solid var(--color-brand-500);
     outline-offset: 2px;

@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Image from 'next/image';
 import {
   ArrowRight,
   Building2,
@@ -15,17 +17,34 @@ import {
   Users,
   Wrench,
 } from 'lucide-react';
-import heroParts from '../assets/hero-parts.jpg';
-import { businessInfo } from '../data/business';
-import { categories } from '../data/categories';
-import { featuredProducts, products } from '../data/products';
-import { verifiedBrands } from '../data/brands';
-import { CategoryCard } from '../components/CategoryCard';
-import { ProductCard } from '../components/ProductCard';
-import { SectionHeading } from '../components/SectionHeading';
-import { PageMeta } from '../components/PageMeta';
-import { formatDisplayPhoneWithCode, formatTelHref } from '../utils/format';
-import { buildWhatsAppUrl, getGeneralEnquiryMessage } from '../utils/whatsapp';
+import heroParts from '@/assets/hero-parts.jpg';
+import { businessInfo } from '@/data/business';
+import { categories } from '@/data/categories';
+import { featuredProducts, products } from '@/data/products';
+import { verifiedBrands } from '@/data/brands';
+import { CategoryCard } from '@/components/CategoryCard';
+import { ProductCard } from '@/components/ProductCard';
+import { SectionHeading } from '@/components/SectionHeading';
+import { TrackedLink } from '@/components/TrackedLink';
+import { JsonLd } from '@/components/JsonLd';
+import { formatDisplayPhoneWithCode, formatTelHref } from '@/lib/format';
+import { buildWhatsAppUrl, getGeneralEnquiryMessage } from '@/lib/whatsapp';
+import { createPageMetadata, getAutoPartsStoreSchema } from '@/lib/seo';
+
+export const metadata: Metadata = createPageMetadata({
+  title: `${businessInfo.name} | ${businessInfo.tagline} in Rajkot`,
+  description:
+    'Automobile spare parts wholesaler and car spare parts supplier at Shop-118, First Floor, Atul Commercial Complex, Gondal Road (Opp. Bombay Hotel), Rajkot. Call or WhatsApp for wholesale pricing.',
+  path: '/',
+  keywords: [
+    'automobile spare parts wholesaler',
+    'car spare parts supplier Rajkot',
+    'wholesale automobile parts',
+    'car spare parts dealer Gondal Road',
+    'automobile spare parts shop near me',
+    'Keval Automobiles Rajkot',
+  ],
+});
 
 const whyChooseUs = [
   {
@@ -61,7 +80,7 @@ const audienceTags = [
   { icon: Truck, label: 'Fleet & Wholesale Buyers' },
 ];
 
-export function HomePage() {
+export default function HomePage() {
   const generalWhatsApp = buildWhatsAppUrl(getGeneralEnquiryMessage());
 
   const categoryCounts = categories.reduce<Record<string, number>>((acc, cat) => {
@@ -71,20 +90,19 @@ export function HomePage() {
 
   return (
     <>
-      <PageMeta
-        title="Keval Automobiles | Wholesaler For All Car's Spare Parts in Rajkot"
-        description="Keval Automobiles is a wholesale supplier for all car spare parts at Atul Commercial Complex, Gondal Road, Rajkot. Call or WhatsApp for availability and wholesale pricing."
-      />
+      <JsonLd data={getAutoPartsStoreSchema()} />
 
       {/* HERO SECTION */}
       <section className="relative overflow-hidden bg-navy-950 text-white">
         <div className="absolute inset-0">
-          <img
+          <Image
             src={heroParts}
             alt="Precision automotive spare parts including brake rotor, piston, pulleys, oil filter, and alternator"
-            className="h-full w-full object-cover object-right opacity-90"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-right opacity-90"
           />
-          {/* Directional dark navy scrim ensuring crisp readability while showcasing the parts */}
           <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/90 to-navy-950/25" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-navy-950/40" />
         </div>
@@ -111,26 +129,32 @@ export function HomePage() {
 
             {/* Primary CTAs */}
             <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap items-stretch sm:items-center gap-3">
-              <a
+              <TrackedLink
                 href={generalWhatsApp}
                 target="_blank"
                 rel="noopener noreferrer"
+                tracking={{ kind: 'whatsapp', location: 'hero_cta' }}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white px-5 py-3.5 text-sm sm:text-[15px] font-bold shadow-lg shadow-navy-950/30 transition-all whitespace-nowrap"
               >
                 <MessageCircle className="h-5 w-5 shrink-0" />
                 <span>WhatsApp Wholesale Enquiry</span>
-              </a>
+              </TrackedLink>
 
-              <a
+              <TrackedLink
                 href={formatTelHref(businessInfo.primaryPhone)}
+                tracking={{
+                  kind: 'phone',
+                  location: 'hero_cta',
+                  phoneNumber: businessInfo.primaryPhone,
+                }}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-white hover:bg-slate-100 text-navy-950 px-5 py-3.5 text-sm sm:text-[15px] font-bold transition-all tabular-nums whitespace-nowrap"
               >
                 <Phone className="h-5 w-5 shrink-0 text-accent-600" />
                 <span>Call {formatDisplayPhoneWithCode(businessInfo.primaryPhone)}</span>
-              </a>
+              </TrackedLink>
 
               <Link
-                to="/products"
+                href="/products"
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 hover:border-white/60 bg-white/5 hover:bg-white/10 text-white px-5 py-3.5 text-sm sm:text-[15px] font-semibold transition-all whitespace-nowrap"
               >
                 <span>Browse Catalogue</span>
@@ -139,7 +163,7 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Grounded Verified Trade Strip (No fabricated statistics) */}
+          {/* Grounded Verified Trade Strip */}
           <div className="mt-14 pt-8 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {audienceTags.map(({ icon: Icon, label }) => (
               <div key={label} className="flex items-center gap-3">
@@ -162,7 +186,7 @@ export function HomePage() {
             description="Explore our nine core wholesale automotive spare part categories. Select any category to view representative sample items and request live pricing."
             action={
               <Link
-                to="/products"
+                href="/products"
                 className="inline-flex items-center gap-2 text-sm font-bold text-royal-700 hover:text-accent-600 transition-colors"
               >
                 <span>View full catalogue</span>
@@ -192,7 +216,7 @@ export function HomePage() {
             description="Commonly requested wholesale items for passenger cars. Every card includes one-click WhatsApp pricing enquiry with the product reference pre-filled."
             action={
               <Link
-                to="/products"
+                href="/products"
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 hover:border-brand-500 px-4 py-2.5 text-sm font-semibold text-navy-900 hover:text-royal-700 transition-colors"
               >
                 <span>Search all parts</span>
@@ -212,7 +236,7 @@ export function HomePage() {
 
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {featuredProducts.slice(0, 8).map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} source="home_featured" />
             ))}
           </div>
         </div>
@@ -273,17 +297,18 @@ export function HomePage() {
                 ))}
               </div>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <a
+                <TrackedLink
                   href={generalWhatsApp}
                   target="_blank"
                   rel="noopener noreferrer"
+                  tracking={{ kind: 'whatsapp', location: 'home_brands_section' }}
                   className="inline-flex items-center gap-2 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white px-5 py-3 text-sm font-bold transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Ask About Other Brands</span>
-                </a>
+                </TrackedLink>
                 <Link
-                  to="/brands"
+                  href="/brands"
                   className="inline-flex items-center gap-2 rounded-lg border border-white/25 hover:border-white/50 px-5 py-3 text-sm font-semibold text-white transition-colors"
                 >
                   <span>View Brands Page</span>
@@ -296,7 +321,7 @@ export function HomePage() {
               <div className="max-w-2xl">
                 <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-accent-400 mb-3">
                   <span className="inline-block w-5 h-0.5 bg-accent-400" />
-                  Brands & Availability
+                  Brands &amp; Availability
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
                   Looking for a Specific Brand or OEM Part Number?
@@ -308,17 +333,18 @@ export function HomePage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
-                <a
+                <TrackedLink
                   href={generalWhatsApp}
                   target="_blank"
                   rel="noopener noreferrer"
+                  tracking={{ kind: 'whatsapp', location: 'home_brands_empty' }}
                   className="inline-flex items-center gap-2 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white px-5 py-3 text-sm font-bold transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Check Brand Availability</span>
-                </a>
+                </TrackedLink>
                 <Link
-                  to="/brands"
+                  href="/brands"
                   className="inline-flex items-center gap-2 rounded-lg border border-white/25 hover:border-white/50 px-5 py-3 text-sm font-semibold text-white transition-colors"
                 >
                   <span>Brands Page</span>
@@ -342,10 +368,7 @@ export function HomePage() {
                   </span>
                   <div className="flex items-center gap-0.5 mt-0.5" aria-label="5 out of 5 stars">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
-                      />
+                      <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
                   <span className="mt-1 text-[11px] font-medium text-slate-500 whitespace-nowrap">
@@ -382,7 +405,6 @@ export function HomePage() {
       <section className="py-16 sm:py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-            {/* Verified Details */}
             <div className="lg:col-span-5 flex flex-col justify-between gap-6">
               <div>
                 <SectionHeading
@@ -433,14 +455,19 @@ export function HomePage() {
                         <p className="text-sm font-bold text-navy-900">{person.name}</p>
                         <div className="mt-2 flex flex-wrap gap-2 tabular-nums">
                           {person.phones.map((phone) => (
-                            <a
+                            <TrackedLink
                               key={phone}
                               href={formatTelHref(phone)}
+                              tracking={{
+                                kind: 'phone',
+                                location: 'home_contact_card',
+                                phoneNumber: phone,
+                              }}
                               className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-slate-200 hover:border-brand-500 px-3 py-1.5 text-xs font-semibold text-navy-900 transition-colors"
                             >
                               <Phone className="h-3.5 w-3.5 text-accent-600" />
                               <span>{formatDisplayPhoneWithCode(phone)}</span>
-                            </a>
+                            </TrackedLink>
                           ))}
                         </div>
                       </div>
@@ -450,17 +477,18 @@ export function HomePage() {
               </div>
 
               <div className="flex flex-wrap gap-3 pt-2">
-                <a
+                <TrackedLink
                   href={generalWhatsApp}
                   target="_blank"
                   rel="noopener noreferrer"
+                  tracking={{ kind: 'whatsapp', location: 'home_contact_section' }}
                   className="inline-flex items-center gap-2 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white px-5 py-3 text-sm font-bold transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Send WhatsApp Message</span>
-                </a>
+                </TrackedLink>
                 <Link
-                  to="/contact"
+                  href="/contact"
                   className="inline-flex items-center gap-2 rounded-lg border border-slate-300 hover:border-brand-500 px-5 py-3 text-sm font-semibold text-navy-900 transition-colors"
                 >
                   <span>Open Enquiry Form</span>

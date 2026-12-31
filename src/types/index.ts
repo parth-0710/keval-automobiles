@@ -1,3 +1,5 @@
+import type { StaticImageData } from 'next/image';
+
 export interface ContactPerson {
   name: string;
   role: string;
@@ -35,6 +37,10 @@ export interface BusinessInfo {
     country: string;
     full: string;
   };
+  coordinates: {
+    latitude: number;
+    longitude: number;
+  };
   googleBusinessUrl: string;
   googleMapsEmbedUrl: string;
   googleMapsDirectionsUrl: string;
@@ -61,7 +67,7 @@ export interface ProductCategory {
   name: string;
   shortName: string;
   description: string;
-  image: string;
+  image: StaticImageData;
   iconName: string;
   typicalItems: string[];
 }
@@ -73,7 +79,7 @@ export interface ProductItem {
   category: CategorySlug;
   shortDescription: string;
   description: string;
-  image: string;
+  image: StaticImageData;
   vehicleCompatibility: string[];
   specifications: Record<string, string>;
   unitLabel: string;
