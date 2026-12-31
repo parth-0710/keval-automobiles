@@ -178,7 +178,7 @@ export default function HomePage() {
       </section>
 
       {/* FEATURED CATEGORIES */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-canvas">
+      <section className="py-16 sm:py-20 lg:py-24 bg-canvas dark:bg-[#080E1D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Product Categories"
@@ -187,7 +187,7 @@ export default function HomePage() {
             action={
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 text-sm font-bold text-royal-700 hover:text-accent-600 transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-bold text-royal-700 dark:text-brand-300 hover:text-accent-600 dark:hover:text-accent-400 transition-colors"
               >
                 <span>View full catalogue</span>
                 <ArrowRight className="h-4 w-4" />
@@ -208,7 +208,7 @@ export default function HomePage() {
       </section>
 
       {/* FEATURED / SAMPLE PRODUCTS */}
-      <section className="py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <section className="py-16 sm:py-20 bg-white dark:bg-[#0B1224] border-y border-slate-200/80 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Enquiry Showcase"
@@ -217,7 +217,7 @@ export default function HomePage() {
             action={
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 hover:border-brand-500 px-4 py-2.5 text-sm font-semibold text-navy-900 hover:text-royal-700 transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-brand-500 px-4 py-2.5 text-sm font-semibold text-navy-900 dark:text-slate-100 hover:text-royal-700 dark:hover:text-white transition-colors"
               >
                 <span>Search all parts</span>
                 <ArrowRight className="h-4 w-4" />
@@ -225,8 +225,8 @@ export default function HomePage() {
             }
           />
 
-          <div className="mt-6 rounded-lg border border-brand-100 bg-brand-50/70 px-4 py-3 text-xs sm:text-sm text-royal-700 flex items-start gap-2.5">
-            <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-brand-600" />
+          <div className="mt-6 rounded-lg border border-brand-100 dark:border-brand-500/30 bg-brand-50/70 dark:bg-brand-500/10 px-4 py-3 text-xs sm:text-sm text-royal-700 dark:text-slate-200 flex items-start gap-2.5">
+            <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-brand-600 dark:text-brand-300" />
             <p>
               <strong>Sample Catalogue Notice:</strong> Items below are representative examples to
               make enquiries easier. Contact Keval Automobiles directly to confirm exact brand
@@ -243,7 +243,7 @@ export default function HomePage() {
       </section>
 
       {/* WHY CHOOSE US */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-canvas bg-light-grid">
+      <section className="py-16 sm:py-20 lg:py-24 bg-canvas dark:bg-[#080E1D] bg-light-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Why Keval Automobiles"
@@ -256,13 +256,13 @@ export default function HomePage() {
             {whyChooseUs.map(({ icon: Icon, title, description }) => (
               <div
                 key={title}
-                className="rounded-xl bg-white border border-slate-200/90 p-6 shadow-xs hover:shadow-md transition-shadow"
+                className="rounded-xl bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-xs hover:shadow-md transition-shadow"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-royal-700 border border-brand-100">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-500/15 text-royal-700 dark:text-brand-300 border border-brand-100 dark:border-brand-500/25">
                   <Icon className="h-6 w-6" />
                 </div>
-                <h3 className="mt-5 text-lg font-bold text-navy-900">{title}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{description}</p>
+                <h3 className="mt-5 text-lg font-bold text-navy-900 dark:text-white">{title}</h3>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{description}</p>
               </div>
             ))}
           </div>
@@ -358,12 +358,12 @@ export default function HomePage() {
 
       {/* VERIFIED GOOGLE REVIEW HIGHLIGHT */}
       {businessInfo.verifiedReviews && businessInfo.verifiedReviews.length > 0 && (
-        <section className="py-12 sm:py-14 bg-brand-50/70 border-b border-brand-100">
+        <section className="py-12 sm:py-14 bg-brand-50/70 dark:bg-[#0D162B] border-b border-brand-100 dark:border-slate-800">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex items-start gap-4">
-                <div className="flex flex-col items-center justify-center rounded-xl bg-white border border-brand-100 px-4 py-3 shadow-xs shrink-0">
-                  <span className="font-display text-2xl font-extrabold text-navy-900 tabular-nums">
+                <div className="flex flex-col items-center justify-center rounded-xl bg-white dark:bg-navy-900 border border-brand-100 dark:border-slate-700 px-4 py-3 shadow-xs shrink-0">
+                  <span className="font-display text-2xl font-extrabold text-navy-900 dark:text-white tabular-nums">
                     {businessInfo.googleRating?.toFixed(1)}
                   </span>
                   <div className="flex items-center gap-0.5 mt-0.5" aria-label="5 out of 5 stars">
@@ -371,18 +371,18 @@ export default function HomePage() {
                       <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
-                  <span className="mt-1 text-[11px] font-medium text-slate-500 whitespace-nowrap">
+                  <span className="mt-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
                     {businessInfo.googleReviewCount} Google review
                   </span>
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-royal-700">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-royal-700 dark:text-brand-300">
                     Verified Google Review
                   </p>
-                  <blockquote className="mt-1 text-lg sm:text-xl font-bold text-navy-900">
+                  <blockquote className="mt-1 text-lg sm:text-xl font-bold text-navy-900 dark:text-white">
                     &ldquo;{businessInfo.verifiedReviews[0].text}&rdquo;
                   </blockquote>
-                  <p className="mt-1 text-sm text-slate-600">
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
                     &mdash; {businessInfo.verifiedReviews[0].author}
                   </p>
                 </div>
@@ -391,10 +391,10 @@ export default function HomePage() {
                 href={businessInfo.googleBusinessUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white hover:border-brand-500 px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors"
+                className="shrink-0 inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-brand-500 px-4 py-2.5 text-sm font-semibold text-navy-900 dark:text-slate-100 transition-colors"
               >
                 <span>View on Google</span>
-                <ExternalLink className="h-4 w-4 text-brand-600" />
+                <ExternalLink className="h-4 w-4 text-brand-600 dark:text-brand-300" />
               </a>
             </div>
           </div>
@@ -402,7 +402,7 @@ export default function HomePage() {
       )}
 
       {/* CONTACT & LOCATION SECTION */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-white">
+      <section className="py-16 sm:py-20 lg:py-24 bg-white dark:bg-[#0B1224]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             <div className="lg:col-span-5 flex flex-col justify-between gap-6">
@@ -415,12 +415,12 @@ export default function HomePage() {
 
                 <div className="mt-8 space-y-5">
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-50 text-accent-600 border border-accent-100">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-50 dark:bg-accent-500/15 text-accent-600 dark:text-accent-400 border border-accent-100 dark:border-accent-500/25">
                       <MapPin className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-navy-900">Shop Address</h3>
-                      <p className="mt-1 text-sm text-slate-600 leading-relaxed">
+                      <h3 className="text-sm font-bold text-navy-900 dark:text-white">Shop Address</h3>
+                      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                         {businessInfo.address.full}
                       </p>
                       <div className="mt-2.5 flex flex-wrap gap-3">
@@ -428,7 +428,7 @@ export default function HomePage() {
                           href={businessInfo.googleMapsDirectionsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-royal-700 hover:text-accent-600 transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-royal-700 dark:text-brand-300 hover:text-accent-600 dark:hover:text-accent-400 transition-colors"
                         >
                           <Navigation className="h-3.5 w-3.5" />
                           <span>Get Directions</span>
@@ -437,7 +437,7 @@ export default function HomePage() {
                           href={businessInfo.googleBusinessUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-royal-700 hover:text-accent-600 transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-royal-700 dark:text-brand-300 hover:text-accent-600 dark:hover:text-accent-400 transition-colors"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                           <span>Google Business Profile</span>
@@ -450,9 +450,9 @@ export default function HomePage() {
                     {businessInfo.contacts.map((person) => (
                       <div
                         key={person.name}
-                        className="rounded-xl border border-slate-200 bg-canvas p-4"
+                        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-canvas dark:bg-navy-900 p-4"
                       >
-                        <p className="text-sm font-bold text-navy-900">{person.name}</p>
+                        <p className="text-sm font-bold text-navy-900 dark:text-white">{person.name}</p>
                         <div className="mt-2 flex flex-wrap gap-2 tabular-nums">
                           {person.phones.map((phone) => (
                             <TrackedLink
@@ -463,9 +463,9 @@ export default function HomePage() {
                                 location: 'home_contact_card',
                                 phoneNumber: phone,
                               }}
-                              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-slate-200 hover:border-brand-500 px-3 py-1.5 text-xs font-semibold text-navy-900 transition-colors"
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-brand-500 px-3 py-1.5 text-xs font-semibold text-navy-900 dark:text-slate-100 transition-colors"
                             >
-                              <Phone className="h-3.5 w-3.5 text-accent-600" />
+                              <Phone className="h-3.5 w-3.5 text-accent-600 dark:text-accent-400" />
                               <span>{formatDisplayPhoneWithCode(phone)}</span>
                             </TrackedLink>
                           ))}
@@ -489,7 +489,7 @@ export default function HomePage() {
                 </TrackedLink>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-300 hover:border-brand-500 px-5 py-3 text-sm font-semibold text-navy-900 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-brand-500 px-5 py-3 text-sm font-semibold text-navy-900 dark:text-slate-100 transition-colors"
                 >
                   <span>Open Enquiry Form</span>
                   <ArrowRight className="h-4 w-4" />
@@ -499,13 +499,14 @@ export default function HomePage() {
 
             {/* Embedded Google Map */}
             <div className="lg:col-span-7 flex flex-col">
-              <div className="flex-1 min-h-[340px] sm:min-h-[420px] rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+              <div className="flex-1 min-h-[340px] sm:min-h-[420px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-slate-100 dark:bg-slate-900">
                 <iframe
                   title="Keval Automobiles Location Map — Atul Commercial Complex, Gondal Road, Rajkot"
                   src={businessInfo.googleMapsEmbedUrl}
                   width="100%"
                   height="100%"
                   style={{ border: 0, minHeight: '340px' }}
+                  className="dark:brightness-90 dark:contrast-105"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen

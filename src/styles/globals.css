@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Keval Automobiles Brand Palette (derived from the verified visiting card) */
   --color-navy-950: #0B1224;
@@ -8,6 +10,7 @@
   --color-royal-700: #1E287A;
   --color-brand-600: #3E66D4;
   --color-brand-500: #557CE0;
+  --color-brand-300: #93B4FA;
   --color-brand-100: #E8EEFC;
   --color-brand-50: #F3F6FD;
 
@@ -43,6 +46,12 @@
     color: var(--color-navy-900);
   }
 
+  html.dark {
+    color-scheme: dark;
+    background-color: #080E1D;
+    color: #F1F5F9;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
@@ -72,6 +81,12 @@
     linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
   background-size: 32px 32px;
+}
+
+.dark .bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
 }
 
 @keyframes floatSubtle {

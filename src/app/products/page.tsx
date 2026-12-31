@@ -21,10 +21,10 @@ export const metadata: Metadata = createPageMetadata({
 function CatalogueFallback() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6">
-      <div className="h-16 rounded-xl bg-white border border-slate-200 animate-pulse" />
+      <div className="h-16 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 animate-pulse" />
       <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {Array.from({ length: 8 }).map((_, idx) => (
-          <div key={idx} className="h-80 rounded-xl bg-white border border-slate-200 animate-pulse" />
+          <div key={idx} className="h-80 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 animate-pulse" />
         ))}
       </div>
     </div>
@@ -66,7 +66,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className="py-10 sm:py-14 bg-canvas min-h-[60vh]">
+      <section className="py-10 sm:py-14 bg-canvas dark:bg-[#080E1D] min-h-[60vh]">
         <Suspense fallback={<CatalogueFallback />}>
           <CatalogueClient />
         </Suspense>

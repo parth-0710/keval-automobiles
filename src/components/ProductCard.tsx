@@ -16,10 +16,10 @@ export function ProductCard({ product, source = 'product_card' }: ProductCardPro
   const whatsappUrl = buildWhatsAppUrl(getProductEnquiryMessage(product.name, product.sku));
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-200">
+    <article className="group flex flex-col overflow-hidden rounded-xl bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200">
       <Link
         href={`/products/${product.id}`}
-        className="relative block aspect-[4/3] w-full overflow-hidden bg-studio"
+        className="relative block aspect-[4/3] w-full overflow-hidden bg-studio dark:bg-slate-800"
       >
         <Image
           src={product.image}
@@ -28,7 +28,7 @@ export function ProductCard({ product, source = 'product_card' }: ProductCardPro
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="absolute top-3 left-3 rounded-md bg-white/95 backdrop-blur-xs border border-slate-200/80 px-2.5 py-1 text-[11px] font-bold text-royal-700">
+        <span className="absolute top-3 left-3 rounded-md bg-white/95 dark:bg-navy-900/90 backdrop-blur-xs border border-slate-200/80 dark:border-slate-700 px-2.5 py-1 text-[11px] font-bold text-royal-700 dark:text-brand-300">
           {category?.shortName ?? product.category}
         </span>
         {product.isSampleData && (
@@ -39,22 +39,22 @@ export function ProductCard({ product, source = 'product_card' }: ProductCardPro
       </Link>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] font-semibold text-slate-500 uppercase tracking-wider tabular-nums">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] font-semibold text-slate-500 dark:text-slate-300 uppercase tracking-wider tabular-nums">
           <span className="whitespace-nowrap">Ref: {product.sku}</span>
           <span className="whitespace-nowrap">{product.unitLabel}</span>
         </div>
 
         <Link href={`/products/${product.id}`} className="mt-2 block">
-          <h3 className="text-base font-bold text-navy-900 group-hover:text-royal-700 transition-colors leading-snug">
+          <h3 className="text-base font-bold text-navy-900 dark:text-white group-hover:text-royal-700 dark:group-hover:text-brand-300 transition-colors leading-snug">
             {product.name}
           </h3>
         </Link>
 
-        <p className="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-2 flex-1">
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 flex-1">
           {product.shortDescription}
         </p>
 
-        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
+        <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
           <TrackedLink
             href={whatsappUrl}
             target="_blank"
@@ -73,7 +73,7 @@ export function ProductCard({ product, source = 'product_card' }: ProductCardPro
           <Link
             href={`/products/${product.id}`}
             aria-label={`View details for ${product.name}`}
-            className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-navy-900 px-3 py-2.5 text-xs sm:text-sm font-semibold transition-colors"
+            className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-brand-500 hover:bg-brand-50 dark:hover:bg-white/5 text-navy-900 dark:text-slate-100 px-3 py-2.5 text-xs sm:text-sm font-semibold transition-colors"
           >
             <span>Details</span>
             <ArrowUpRight className="h-3.5 w-3.5" />

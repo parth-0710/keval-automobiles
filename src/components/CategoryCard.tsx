@@ -12,9 +12,9 @@ export function CategoryCard({ category, count }: CategoryCardProps) {
   return (
     <Link
       href={`/products?category=${category.id}`}
-      className="group flex flex-col overflow-hidden rounded-xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-brand-500/40 transition-all duration-250"
+      className="group flex flex-col overflow-hidden rounded-xl bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-brand-500/40 dark:hover:border-brand-500/60 transition-all duration-250"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-studio">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-studio dark:bg-slate-800">
         <Image
           src={category.image}
           alt={`${category.name} wholesale spare parts at Keval Automobiles`}
@@ -30,15 +30,15 @@ export function CategoryCard({ category, count }: CategoryCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-base sm:text-lg font-bold text-navy-900 group-hover:text-royal-700 transition-colors">
+        <h3 className="text-base sm:text-lg font-bold text-navy-900 dark:text-white group-hover:text-royal-700 dark:group-hover:text-brand-300 transition-colors">
           {category.name}
         </h3>
-        <p className="mt-1.5 text-sm text-slate-600 leading-relaxed line-clamp-2 flex-1">
+        <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 flex-1">
           {category.description}
         </p>
-        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-royal-700">
+        <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm font-semibold text-royal-700 dark:text-brand-300">
           <span>Browse category</span>
-          <ArrowRight className="h-4 w-4 text-accent-500 transition-transform duration-200 group-hover:translate-x-1" />
+          <ArrowRight className="h-4 w-4 text-accent-500 dark:text-accent-400 transition-transform duration-200 group-hover:translate-x-1" />
         </div>
       </div>
     </Link>

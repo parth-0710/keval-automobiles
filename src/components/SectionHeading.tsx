@@ -30,16 +30,16 @@ export function SectionHeading({
         {eyebrow && (
           <div
             className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] mb-3 ${
-              isDark ? 'text-accent-400' : 'text-accent-600'
+              isDark ? 'text-accent-400' : 'text-accent-600 dark:text-accent-400'
             }`}
           >
-            <span className={`inline-block w-5 h-0.5 ${isDark ? 'bg-accent-400' : 'bg-accent-500'}`} />
+            <span className={`inline-block w-5 h-0.5 ${isDark ? 'bg-accent-400' : 'bg-accent-500 dark:bg-accent-400'}`} />
             {eyebrow}
           </div>
         )}
         <h2
           className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight ${
-            isDark ? 'text-white' : 'text-navy-900'
+            isDark ? 'text-white' : 'text-navy-900 dark:text-white'
           }`}
         >
           {title}
@@ -47,7 +47,7 @@ export function SectionHeading({
         {description && (
           <p
             className={`mt-3 text-base leading-relaxed ${
-              isDark ? 'text-slate-300' : 'text-slate-600'
+              isDark ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300'
             }`}
           >
             {description}

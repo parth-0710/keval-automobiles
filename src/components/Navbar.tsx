@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { ThemeToggle } from './ThemeToggle';
 import { businessInfo } from '@/data/business';
 import { formatDisplayPhoneWithCode, formatTelHref } from '@/lib/format';
 import { buildWhatsAppUrl, getGeneralEnquiryMessage } from '@/lib/whatsapp';
@@ -45,12 +46,12 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-200 ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200'
-          : 'bg-white border-b border-slate-200/80'
+          ? 'bg-white/95 dark:bg-navy-900/95 backdrop-blur-md shadow-sm border-b border-slate-200 dark:border-slate-800'
+          : 'bg-white dark:bg-navy-900 border-b border-slate-200/80 dark:border-slate-800'
       }`}
     >
       {/* Top Utility Strip (Desktop) */}
-      <div className="hidden lg:block bg-navy-900 text-slate-300 text-xs">
+      <div className="hidden lg:block bg-navy-900 dark:bg-navy-950 text-slate-300 text-xs border-b border-transparent dark:border-slate-800/80">
         <div className="max-w-7xl mx-auto px-6 h-9 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 truncate">
             <span className="truncate">{businessInfo.address.full}</span>
@@ -87,7 +88,12 @@ export function Navbar() {
           className="min-w-0 shrink focus-visible:outline-offset-4"
           aria-label="Keval Automobiles Home"
         >
-          <BrandLogo variant="light" />
+          <span className="inline-flex dark:hidden">
+            <BrandLogo variant="light" />
+          </span>
+          <span className="hidden dark:inline-flex">
+            <BrandLogo variant="dark" />
+          </span>
         </Link>
 
         {/* Desktop Links */}
@@ -101,8 +107,8 @@ export function Navbar() {
                 aria-current={active ? 'page' : undefined}
                 className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                   active
-                    ? 'text-royal-700 bg-brand-50'
-                    : 'text-slate-700 hover:text-royal-700 hover:bg-slate-50'
+                    ? 'text-royal-700 dark:text-brand-300 bg-brand-50 dark:bg-white/10'
+                    : 'text-slate-700 dark:text-slate-200 hover:text-royal-700 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-white/5'
                 }`}
               >
                 {item.label}
@@ -112,13 +118,14 @@ export function Navbar() {
         </nav>
 
         {/* Desktop CTAs */}
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
+        <div className="hidden md:flex items-center gap-2 shrink-0">
+          <ThemeToggle />
           <a
             href={formatTelHref(businessInfo.primaryPhone)}
             onClick={() => trackPhoneClick('header_cta', businessInfo.primaryPhone)}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-navy-900 hover:border-brand-500 hover:text-royal-700 text-sm font-semibold transition-colors tabular-nums"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-navy-900 dark:text-slate-100 hover:border-brand-500 hover:text-royal-700 dark:hover:text-white text-sm font-semibold transition-colors tabular-nums"
           >
-            <Phone className="h-4 w-4 text-accent-600" />
+            <Phone className="h-4 w-4 text-accent-600 dark:text-accent-400" />
             <span className="hidden xl:inline">{formatDisplayPhoneWithCode(businessInfo.primaryPhone)}</span>
             <span className="xl:hidden">Call Now</span>
           </a>
@@ -136,22 +143,25 @@ export function Navbar() {
 
         {/* Mobile Actions */}
         <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
+          <span className="md:hidden">
+            <ThemeToggle compact />
+          </span>
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick('header_mobile_icon')}
             aria-label="WhatsApp Enquiry"
-            className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-lg bg-whatsapp-600 text-white"
+            className="md:hidden inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-lg bg-whatsapp-600 text-white"
           >
-            <MessageCircle className="h-5 w-5" />
+            <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" />
           </a>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex items-center justify-center h-10 w-10 rounded-lg border border-slate-200 text-navy-900 hover:bg-slate-50 transition-colors"
+            className="inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-lg border border-slate-200 dark:border-slate-700 text-navy-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -160,7 +170,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-200 bg-white shadow-xl">
+        <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 shadow-xl">
           <nav className="max-w-7xl mx-auto px-4 py-4 space-y-1" aria-label="Mobile navigation">
             {navLinks.map((item) => {
               const active = isLinkActive(item.href);
@@ -171,8 +181,8 @@ export function Navbar() {
                   aria-current={active ? 'page' : undefined}
                   className={`block px-4 py-3 rounded-lg text-base font-semibold transition-colors ${
                     active
-                      ? 'bg-brand-50 text-royal-700'
-                      : 'text-slate-700 hover:bg-slate-50'
+                      ? 'bg-brand-50 dark:bg-white/10 text-royal-700 dark:text-brand-300'
+                      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5'
                   }`}
                 >
                   {item.label}
@@ -180,11 +190,11 @@ export function Navbar() {
               );
             })}
 
-            <div className="pt-4 mt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="pt-4 mt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <a
                 href={formatTelHref(businessInfo.primaryPhone)}
                 onClick={() => trackPhoneClick('mobile_drawer', businessInfo.primaryPhone)}
-                className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-navy-900 text-white font-semibold text-sm tabular-nums"
+                className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-navy-900 dark:bg-slate-800 text-white font-semibold text-sm tabular-nums"
               >
                 <Phone className="h-4 w-4 text-accent-400" />
                 <span>Call {formatDisplayPhoneWithCode(businessInfo.primaryPhone)}</span>

@@ -48,16 +48,16 @@ export default function PrivacyPolicyPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 bg-canvas">
+      <section className="py-12 sm:py-16 bg-canvas dark:bg-[#080E1D]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
-          <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6 text-sm sm:text-base text-slate-600 leading-relaxed">
+          <div className="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs space-y-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             <div>
-              <h2 className="text-xl font-bold text-navy-900 mb-2">
+              <h2 className="text-xl font-bold text-navy-900 dark:text-white mb-2">
                 1. No Backend Storage or Personal Accounts
               </h2>
               <p>
                 This website is a frontend informational catalogue for{' '}
-                <strong className="text-navy-900">{businessInfo.name}</strong>. We do not maintain
+                <strong className="text-navy-900 dark:text-white">{businessInfo.name}</strong>. We do not maintain
                 user accounts, databases, or payment processing on this website. The wholesale
                 enquiry form on the Contact page only prepares a pre-filled WhatsApp message inside
                 your browser — nothing you type is submitted to or stored on any website server.
@@ -65,61 +65,61 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-navy-900 mb-2">
+              <h2 className="text-xl font-bold text-navy-900 dark:text-white mb-2">
                 2. Optional Analytics Cookies (Google Analytics 4)
               </h2>
               <p>
                 When configured with a Measurement ID, this website uses Google Analytics 4 solely
                 to understand aggregate traffic and button interactions (such as WhatsApp, phone,
                 and sample product enquiry clicks). Analytics cookies are{' '}
-                <strong className="text-navy-900">disabled by default</strong> until you choose
+                <strong className="text-navy-900 dark:text-white">disabled by default</strong> until you choose
                 &ldquo;Accept Analytics&rdquo; on our cookie notice. IP anonymization is enabled,
                 and advertising storage/signals remain disabled.
               </p>
-              <div className="mt-4 rounded-xl border border-slate-200 bg-canvas p-4">
-                <h3 className="text-sm font-bold text-navy-900 mb-2">Manage Your Cookie Choice</h3>
+              <div className="mt-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-canvas dark:bg-[#162036] p-4">
+                <h3 className="text-sm font-bold text-navy-900 dark:text-white mb-2">Manage Your Cookie Choice</h3>
                 <ConsentPreferencesButton />
               </div>
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-navy-900 mb-2">
+              <h2 className="text-xl font-bold text-navy-900 dark:text-white mb-2">
                 3. Local Storage Usage
               </h2>
               <p>
-                We store only your non-sensitive analytics consent preference
-                (<code>accepted</code> or <code>declined</code>) in your browser&apos;s local
-                storage so we do not repeatedly show the banner on every visit. No personal or
-                enquiry data is written to local storage.
+                We store only non-sensitive browser preferences in local storage: your analytics
+                consent choice (<code>accepted</code> or <code>declined</code>) and your light/dark
+                theme preference (<code>light</code> or <code>dark</code>). No personal or enquiry
+                data is written to local storage.
               </p>
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-navy-900 mb-2">
+              <h2 className="text-xl font-bold text-navy-900 dark:text-white mb-2">
                 4. Third-Party Services &amp; External Links
               </h2>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>
-                  <strong className="text-navy-900">WhatsApp:</strong> Clicking WhatsApp enquiry
+                  <strong className="text-navy-900 dark:text-white">WhatsApp:</strong> Clicking WhatsApp enquiry
                   links opens WhatsApp directly and is governed by WhatsApp&apos;s own privacy
                   policy.
                 </li>
                 <li>
-                  <strong className="text-navy-900">Google Maps:</strong> Embedded maps and
+                  <strong className="text-navy-900 dark:text-white">Google Maps:</strong> Embedded maps and
                   directions links load from Google and follow Google&apos;s privacy policy.
                 </li>
               </ul>
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-navy-900 mb-2">5. Contact Information</h2>
+              <h2 className="text-xl font-bold text-navy-900 dark:text-white mb-2">5. Contact Information</h2>
               <p>
                 For any questions about this website or your enquiry, contact{' '}
-                <strong className="text-navy-900">{businessInfo.name}</strong> at{' '}
+                <strong className="text-navy-900 dark:text-white">{businessInfo.name}</strong> at{' '}
                 {businessInfo.address.full} or call{' '}
                 <a
                   href={formatTelHref(businessInfo.primaryPhone)}
-                  className="font-semibold text-royal-700 hover:text-accent-600 underline tabular-nums"
+                  className="font-semibold text-royal-700 dark:text-brand-300 hover:text-accent-600 dark:hover:text-accent-400 underline tabular-nums"
                 >
                   {formatDisplayPhoneWithCode(businessInfo.primaryPhone)}
                 </a>

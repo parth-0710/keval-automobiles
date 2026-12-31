@@ -115,7 +115,7 @@ export function Footer() {
                   href={businessInfo.googleBusinessUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-brand-500 hover:text-accent-400 transition-colors"
+                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-brand-300 hover:text-accent-400 transition-colors"
                 >
                   <span>View on Google Business</span>
                   <ExternalLink className="h-3 w-3" />
@@ -147,7 +147,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 sm:pr-48">
+        <div className="mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 sm:pr-48">
           <p>&copy; {year} {businessInfo.name}. All rights reserved.</p>
           <p>
             Sample catalogue images and product descriptions are for wholesale enquiry reference only.

@@ -133,18 +133,18 @@ export default function AboutPage() {
       </section>
 
       {/* Introduction */}
-      <section className="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+      <section className="py-16 sm:py-20 bg-white dark:bg-[#0B1224] border-b border-slate-200/80 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-7 space-y-5 text-slate-600 leading-relaxed">
+            <div className="lg:col-span-7 space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed">
               <SectionHeading
                 eyebrow="Who We Are"
                 title="Dedicated Wholesale Car Spare Parts Supplier in Rajkot"
               />
               <p>
-                <strong className="text-navy-900">{businessInfo.name}</strong> is an automobile
+                <strong className="text-navy-900 dark:text-white">{businessInfo.name}</strong> is an automobile
                 spare parts wholesale business situated at{' '}
-                <strong className="text-navy-900">
+                <strong className="text-navy-900 dark:text-white">
                   {businessInfo.address.full.replace(/\.$/, '')}
                 </strong>{' '}
                 &mdash; in the Gondal Road commercial corridor serving Rajkot&apos;s automotive
@@ -217,7 +217,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="py-16 sm:py-20 bg-canvas">
+      <section className="py-16 sm:py-20 bg-canvas dark:bg-[#080E1D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Our Commitment"
@@ -229,13 +229,13 @@ export default function AboutPage() {
             {values.map(({ icon: Icon, title, description }) => (
               <div
                 key={title}
-                className="rounded-xl bg-white border border-slate-200 p-6 shadow-xs"
+                className="rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xs"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-50 text-accent-600 border border-accent-100">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-50 dark:bg-accent-500/15 text-accent-600 dark:text-accent-400 border border-accent-100 dark:border-accent-500/25">
                   <Icon className="h-6 w-6" />
                 </div>
-                <h3 className="mt-5 text-lg font-bold text-navy-900">{title}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{description}</p>
+                <h3 className="mt-5 text-lg font-bold text-navy-900 dark:text-white">{title}</h3>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{description}</p>
               </div>
             ))}
           </div>
@@ -243,7 +243,7 @@ export default function AboutPage() {
       </section>
 
       {/* Who We Serve & Category Scope */}
-      <section className="py-16 sm:py-20 bg-white border-t border-slate-200/80">
+      <section className="py-16 sm:py-20 bg-white dark:bg-[#0B1224] border-t border-slate-200/80 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
@@ -256,14 +256,14 @@ export default function AboutPage() {
                 {buyerGroups.map(({ icon: Icon, title, text }) => (
                   <div
                     key={title}
-                    className="flex items-start gap-4 rounded-xl border border-slate-200 bg-canvas p-5"
+                    className="flex items-start gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-canvas dark:bg-navy-900 p-5"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-royal-700 border border-brand-100">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-500/15 text-royal-700 dark:text-brand-300 border border-brand-100 dark:border-brand-500/25">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-base font-bold text-navy-900">{title}</h3>
-                      <p className="mt-1 text-sm text-slate-600 leading-relaxed">{text}</p>
+                      <h3 className="text-base font-bold text-navy-900 dark:text-white">{title}</h3>
+                      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{text}</p>
                     </div>
                   </div>
                 ))}
@@ -281,10 +281,10 @@ export default function AboutPage() {
                   <Link
                     key={cat.id}
                     href={`/products?category=${cat.id}`}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 hover:border-brand-500 bg-white px-4 py-3.5 text-sm font-semibold text-navy-900 hover:text-royal-700 transition-colors"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 bg-white dark:bg-navy-900 px-4 py-3.5 text-sm font-semibold text-navy-900 dark:text-slate-100 hover:text-royal-700 dark:hover:text-brand-300 transition-colors"
                   >
                     <span>{cat.name}</span>
-                    <ArrowRight className="h-4 w-4 text-accent-500 shrink-0" />
+                    <ArrowRight className="h-4 w-4 text-accent-500 dark:text-accent-400 shrink-0" />
                   </Link>
                 ))}
               </div>

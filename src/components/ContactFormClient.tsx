@@ -71,15 +71,15 @@ export function ContactFormClient() {
   };
 
   return (
-    <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs">
-      <div className="border-b border-slate-100 pb-5 mb-6">
-        <h2 className="text-2xl font-extrabold text-navy-900">
+    <div className="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs">
+      <div className="border-b border-slate-100 dark:border-slate-800 pb-5 mb-6">
+        <h2 className="text-2xl font-extrabold text-navy-900 dark:text-white">
           Wholesale Enquiry via WhatsApp
         </h2>
-        <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+        <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
           This site has no backend server. Submitting this form formats your details into
           a ready-to-send WhatsApp message to{' '}
-          <span className="font-semibold text-navy-900 tabular-nums">
+          <span className="font-semibold text-navy-900 dark:text-white tabular-nums">
             {formatDisplayPhoneWithCode(businessInfo.primaryWhatsApp)}
           </span>{' '}
           — nothing is stored on any external server.
@@ -89,8 +89,8 @@ export function ContactFormClient() {
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="eq-name" className="block text-sm font-semibold text-navy-900 mb-1.5">
-              Your Name <span className="text-accent-600">*</span>
+            <label htmlFor="eq-name" className="block text-sm font-semibold text-navy-900 dark:text-slate-100 mb-1.5">
+              Your Name <span className="text-accent-600 dark:text-accent-400">*</span>
             </label>
             <input
               id="eq-name"
@@ -100,11 +100,11 @@ export function ContactFormClient() {
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="e.g. Rajesh Patel"
-              className="w-full rounded-lg border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-brand-500 focus:outline-none transition-colors"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#162036] focus:bg-white dark:focus:bg-slate-900 px-3.5 py-2.5 text-sm text-navy-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none transition-colors"
             />
           </div>
           <div>
-            <label htmlFor="eq-biz" className="block text-sm font-semibold text-navy-900 mb-1.5">
+            <label htmlFor="eq-biz" className="block text-sm font-semibold text-navy-900 dark:text-slate-100 mb-1.5">
               Shop / Garage Name (Optional)
             </label>
             <input
@@ -114,15 +114,15 @@ export function ContactFormClient() {
               value={form.businessName}
               onChange={(e) => setForm({ ...form, businessName: e.target.value })}
               placeholder="e.g. Shree Auto Garage"
-              className="w-full rounded-lg border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-brand-500 focus:outline-none transition-colors"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#162036] focus:bg-white dark:focus:bg-slate-900 px-3.5 py-2.5 text-sm text-navy-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none transition-colors"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="eq-phone" className="block text-sm font-semibold text-navy-900 mb-1.5">
-              Mobile Number <span className="text-accent-600">*</span>
+            <label htmlFor="eq-phone" className="block text-sm font-semibold text-navy-900 dark:text-slate-100 mb-1.5">
+              Mobile Number <span className="text-accent-600 dark:text-accent-400">*</span>
             </label>
             <input
               id="eq-phone"
@@ -132,18 +132,18 @@ export function ContactFormClient() {
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
               placeholder="10-digit mobile number"
-              className="w-full rounded-lg border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-brand-500 focus:outline-none transition-colors tabular-nums"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#162036] focus:bg-white dark:focus:bg-slate-900 px-3.5 py-2.5 text-sm text-navy-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none transition-colors tabular-nums"
             />
           </div>
           <div>
-            <label htmlFor="eq-cat" className="block text-sm font-semibold text-navy-900 mb-1.5">
+            <label htmlFor="eq-cat" className="block text-sm font-semibold text-navy-900 dark:text-slate-100 mb-1.5">
               Part Category (Optional)
             </label>
             <select
               id="eq-cat"
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-brand-500 focus:outline-none transition-colors"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#162036] focus:bg-white dark:focus:bg-slate-900 px-3.5 py-2.5 text-sm text-navy-900 dark:text-slate-100 focus:border-brand-500 focus:outline-none transition-colors"
             >
               <option value="">Select category...</option>
               {categories.map((cat) => (
@@ -157,7 +157,7 @@ export function ContactFormClient() {
         </div>
 
         <div>
-          <label htmlFor="eq-vehicle" className="block text-sm font-semibold text-navy-900 mb-1.5">
+          <label htmlFor="eq-vehicle" className="block text-sm font-semibold text-navy-900 dark:text-slate-100 mb-1.5">
             Car Make / Model / Year (Optional)
           </label>
           <input
@@ -167,13 +167,13 @@ export function ContactFormClient() {
             value={form.vehicleDetails}
             onChange={(e) => setForm({ ...form, vehicleDetails: e.target.value })}
             placeholder="e.g. Swift Dzire 2021 Diesel / Creta Petrol"
-            className="w-full rounded-lg border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-brand-500 focus:outline-none transition-colors"
+            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#162036] focus:bg-white dark:focus:bg-slate-900 px-3.5 py-2.5 text-sm text-navy-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none transition-colors"
           />
         </div>
 
         <div>
-          <label htmlFor="eq-message" className="block text-sm font-semibold text-navy-900 mb-1.5">
-            Spare Parts Requirement <span className="text-accent-600">*</span>
+          <label htmlFor="eq-message" className="block text-sm font-semibold text-navy-900 dark:text-slate-100 mb-1.5">
+            Spare Parts Requirement <span className="text-accent-600 dark:text-accent-400">*</span>
           </label>
           <textarea
             id="eq-message"
@@ -183,14 +183,14 @@ export function ContactFormClient() {
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}
             placeholder="List required spare parts, quantities, or part numbers..."
-            className="w-full rounded-lg border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-brand-500 focus:outline-none transition-colors resize-y"
+            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#162036] focus:bg-white dark:focus:bg-slate-900 px-3.5 py-2.5 text-sm text-navy-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none transition-colors resize-y"
           />
         </div>
 
         {error && (
           <div
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+            className="rounded-lg border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/50 px-4 py-3 text-sm font-medium text-red-700 dark:text-red-300"
           >
             {error}
           </div>
@@ -206,12 +206,12 @@ export function ContactFormClient() {
       </form>
 
       {preparedWhatsAppUrl && (
-        <div className="mt-6 rounded-xl border border-whatsapp-500/30 bg-emerald-50/70 p-5 space-y-3">
-          <p className="text-sm font-bold text-navy-900">
+        <div className="mt-6 rounded-xl border border-whatsapp-500/30 bg-emerald-50/70 dark:bg-emerald-950/40 p-5 space-y-3">
+          <p className="text-sm font-bold text-navy-900 dark:text-white">
             Your WhatsApp message is ready — please press &ldquo;Send&rdquo; in WhatsApp
             to complete your enquiry.
           </p>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-slate-600 dark:text-slate-300">
             If WhatsApp did not open automatically (e.g. pop-up blocked), use the button
             below or copy the formatted message.
           </p>
@@ -229,7 +229,7 @@ export function ContactFormClient() {
             <button
               type="button"
               onClick={handleCopyMessage}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-navy-900 px-4 py-2 text-xs font-bold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-navy-900 dark:text-slate-100 px-4 py-2 text-xs font-bold transition-colors cursor-pointer"
             >
               {copied ? (
                 <>

@@ -61,7 +61,7 @@ export default function BrandsPage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-20 bg-canvas min-h-[55vh]">
+      <section className="py-14 sm:py-20 bg-canvas dark:bg-[#080E1D] min-h-[55vh]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           {verifiedBrands.length > 0 ? (
             <>
@@ -78,15 +78,15 @@ export default function BrandsPage() {
                 {verifiedBrands.map((brand) => (
                   <div
                     key={brand.id}
-                    className="rounded-xl bg-white border border-slate-200 p-6 shadow-xs flex flex-col justify-between"
+                    className="rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between"
                   >
                     <div>
-                      <div className="inline-flex items-center rounded-lg bg-brand-50 border border-brand-100 px-3 py-1.5 text-sm font-bold text-royal-700 mb-4">
+                      <div className="inline-flex items-center rounded-lg bg-brand-50 dark:bg-brand-500/15 border border-brand-100 dark:border-brand-500/30 px-3 py-1.5 text-sm font-bold text-royal-700 dark:text-brand-300 mb-4">
                         {brand.category}
                       </div>
-                      <h2 className="text-xl font-extrabold text-navy-900">{brand.name}</h2>
+                      <h2 className="text-xl font-extrabold text-navy-900 dark:text-white">{brand.name}</h2>
                       {brand.description && (
-                        <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                           {brand.description}
                         </p>
                       )}
@@ -98,7 +98,7 @@ export default function BrandsPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       tracking={{ kind: 'whatsapp', location: 'brands_card', label: brand.name }}
-                      className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-whatsapp-600 hover:text-whatsapp-500 transition-colors"
+                      className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-whatsapp-600 dark:text-whatsapp-400 hover:text-whatsapp-500 transition-colors"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>Enquire for {brand.name}</span>
@@ -108,14 +108,14 @@ export default function BrandsPage() {
               </div>
             </>
           ) : (
-            <div className="max-w-3xl mx-auto rounded-2xl bg-white border border-slate-200 p-8 sm:p-12 text-center shadow-xs">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-royal-700 border border-brand-100">
+            <div className="max-w-3xl mx-auto rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-8 sm:p-12 text-center shadow-xs">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 dark:bg-brand-500/15 text-royal-700 dark:text-brand-300 border border-brand-100 dark:border-brand-500/25">
                 <ShieldCheck className="h-7 w-7" />
               </div>
-              <h2 className="mt-6 text-2xl sm:text-3xl font-extrabold text-navy-900">
+              <h2 className="mt-6 text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white">
                 Confirmed Brand List Pending Business Update
               </h2>
-              <p className="mt-4 text-base text-slate-600 leading-relaxed">
+              <p className="mt-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                 We do not display unverified brand logos or claim unauthorized dealerships. Once
                 Keval Automobiles confirms the exact OEM and aftermarket brands carried in stock,
                 they will be published right here.
