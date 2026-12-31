@@ -1,6 +1,6 @@
 'use client';
 
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useRef, useState } from 'react';
 import { Check, Copy, MessageCircle, Send } from 'lucide-react';
 import { businessInfo } from '@/data/business';
 import { categories } from '@/data/categories';
@@ -8,6 +8,8 @@ import { formatDisplayPhoneWithCode } from '@/lib/format';
 import {
   buildContactEnquiryMessage,
   buildWhatsAppUrl,
+  isSafeWhatsAppUrl,
+  isValidIndianMobile,
   type ContactEnquiryPayload,
 } from '@/lib/whatsapp';
 import { trackContactFormPrepared, trackWhatsAppClick } from '@/lib/analytics';
@@ -21,28 +23,42 @@ const initialForm: ContactEnquiryPayload = {
   message: '',
 };
 
+const COOLDOWN_MS = 5000;
+
 export function ContactFormClient() {
   const [form, setForm] = useState<ContactEnquiryPayload>(initialForm);
+  const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [preparedWhatsAppUrl, setPreparedWhatsAppUrl] = useState<string | null>(null);
   const [preparedMessageText, setPreparedMessageText] = useState<string>('');
   const [copied, setCopied] = useState(false);
+  const lastSubmitRef = useRef<number>(0);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setError(null);
     setCopied(false);
 
-    if (!form.name.trim()) {
+    // Silent honeypot check for basic automated form spam
+    if (honeypot.trim().length > 0) {
+      return;
+    }
+
+    const now = Date.now();
+    if (now - lastSubmitRef.current < COOLDOWN_MS) {
+      setError('Please wait a few seconds before preparing another enquiry.');
+      return;
+    }
+
+    if (form.name.trim().length < 2) {
       setError('Please enter your name.');
       return;
     }
-    const cleanPhone = form.phone.replace(/\D/g, '');
-    if (cleanPhone.length < 10) {
-      setError('Please enter a valid 10-digit mobile number.');
+    if (!isValidIndianMobile(form.phone)) {
+      setError('Please enter a valid 10-digit Indian mobile number.');
       return;
     }
-    if (!form.message.trim()) {
+    if (form.message.trim().length < 5) {
       setError('Please describe the spare parts you need.');
       return;
     }
@@ -50,6 +66,12 @@ export function ContactFormClient() {
     const messageText = buildContactEnquiryMessage(form);
     const whatsappUrl = buildWhatsAppUrl(messageText);
 
+    if (!isSafeWhatsAppUrl(whatsappUrl)) {
+      setError('Unable to prepare a safe WhatsApp link. Please call us directly.');
+      return;
+    }
+
+    lastSubmitRef.current = now;
     setPreparedMessageText(messageText);
     setPreparedWhatsAppUrl(whatsappUrl);
 
@@ -87,6 +109,20 @@ export function ContactFormClient() {
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
+        {/* Hidden honeypot field to deter simple automated form bots */}
+        <div className="sr-only" aria-hidden="true">
+          <label htmlFor="eq-website">Leave this field blank</label>
+          <input
+            id="eq-website"
+            name="company_website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="eq-name" className="block text-sm font-semibold text-navy-900 dark:text-slate-100 mb-1.5">
@@ -94,9 +130,11 @@ export function ContactFormClient() {
             </label>
             <input
               id="eq-name"
+              name="name"
               type="text"
               required
               maxLength={100}
+              autoComplete="name"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="e.g. Rajesh Patel"
@@ -109,8 +147,10 @@ export function ContactFormClient() {
             </label>
             <input
               id="eq-biz"
+              name="businessName"
               type="text"
               maxLength={120}
+              autoComplete="organization"
               value={form.businessName}
               onChange={(e) => setForm({ ...form, businessName: e.target.value })}
               placeholder="e.g. Shree Auto Garage"
@@ -126,9 +166,11 @@ export function ContactFormClient() {
             </label>
             <input
               id="eq-phone"
+              name="phone"
               type="tel"
               required
               maxLength={20}
+              autoComplete="tel"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
               placeholder="10-digit mobile number"
@@ -141,6 +183,7 @@ export function ContactFormClient() {
             </label>
             <select
               id="eq-cat"
+              name="category"
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
               className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#162036] focus:bg-white dark:focus:bg-slate-900 px-3.5 py-2.5 text-sm text-navy-900 dark:text-slate-100 focus:border-brand-500 focus:outline-none transition-colors"
@@ -162,6 +205,7 @@ export function ContactFormClient() {
           </label>
           <input
             id="eq-vehicle"
+            name="vehicleDetails"
             type="text"
             maxLength={120}
             value={form.vehicleDetails}
@@ -177,6 +221,7 @@ export function ContactFormClient() {
           </label>
           <textarea
             id="eq-message"
+            name="message"
             rows={4}
             required
             maxLength={800}

@@ -16,7 +16,7 @@ declare global {
 let lastTrackedPath: string | null = null;
 
 export function isAnalyticsConfigured(): boolean {
-  return /^G-[A-Z0-9]+$/i.test(GA_MEASUREMENT_ID);
+  return /^G-[A-Z0-9]{4,20}$/i.test(GA_MEASUREMENT_ID);
 }
 
 /**
@@ -78,6 +78,9 @@ function sendEvent(eventName: string, params: Record<string, string | number>): 
   window.gtag('event', eventName, params);
 }
 
+/**
+ * Strips query parameters containing unexpected values and sends only clean pathname + category/brand keys.
+ */
 export function trackPageView(path: string): void {
   if (typeof window === 'undefined') return;
   if (!isAnalyticsConfigured()) return;
@@ -88,30 +91,35 @@ export function trackPageView(path: string): void {
   lastTrackedPath = path;
   window.gtag('event', 'page_view', {
     page_path: path,
-    page_location: window.location.href,
+    page_location: `${window.location.origin}${path}`,
     page_title: document.title,
   });
 }
 
 export function trackWhatsAppClick(location: string, label?: string): void {
   sendEvent('whatsapp_click', {
-    link_location: location,
-    ...(label ? { item_label: label } : {}),
+    link_location: location.slice(0, 60),
+    ...(label ? { item_label: label.slice(0, 80) } : {}),
   });
 }
 
-export function trackPhoneClick(location: string, phoneNumber: string): void {
+/**
+ * Privacy minimization: NEVER send phone numbers as GA4 event parameters.
+ * Pass a generic slot label (e.g. 'primary', 'secondary', 'partner') instead.
+ */
+export function trackPhoneClick(location: string, contactSlot: string): void {
+  const safeSlot = contactSlot.replace(/\d/g, '').trim() || 'business_line';
   sendEvent('phone_click', {
-    link_location: location,
-    phone_number: phoneNumber,
+    link_location: location.slice(0, 60),
+    contact_slot: safeSlot.slice(0, 40),
   });
 }
 
 export function trackProductEnquiry(sku: string, productName: string, source: string): void {
   sendEvent('product_enquiry', {
-    item_id: sku,
-    item_name: productName,
-    enquiry_source: source,
+    item_id: sku.slice(0, 60),
+    item_name: productName.slice(0, 100),
+    enquiry_source: source.slice(0, 60),
   });
 }
 

@@ -220,7 +220,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     tracking={{
                       kind: 'phone',
                       location: 'product_detail_page',
-                      phoneNumber: businessInfo.primaryPhone,
+                      contactSlot: 'primary_line',
                     }}
                     className="inline-flex items-center justify-center gap-2 rounded-lg bg-navy-900 dark:bg-slate-800 hover:bg-navy-800 dark:hover:bg-slate-700 text-white px-5 py-3.5 text-sm font-bold transition-colors tabular-nums"
                   >

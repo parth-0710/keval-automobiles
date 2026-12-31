@@ -12,6 +12,28 @@ export function sanitizeTextInput(value: string, maxLength = 300): string {
   return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, maxLength);
 }
 
+/**
+ * Validates standard 10-digit Indian mobile numbers (starting 6–9).
+ * Client-side check only — not a substitute for server-side verification if a backend is added later.
+ */
+export function isValidIndianMobile(raw: string): boolean {
+  const digits = raw.replace(/\D/g, '');
+  const local = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits;
+  return /^[6-9]\d{9}$/.test(local);
+}
+
+/**
+ * Ensures dynamically constructed external enquiry URLs strictly target https://wa.me/.
+ */
+export function isSafeWhatsAppUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' && parsed.hostname === 'wa.me';
+  } catch {
+    return false;
+  }
+}
+
 export function buildWhatsAppUrl(message: string, phone = businessInfo.primaryWhatsApp): string {
   const target = normalizeWhatsAppNumber(phone);
   const safeMessage = sanitizeTextInput(message, 1500);

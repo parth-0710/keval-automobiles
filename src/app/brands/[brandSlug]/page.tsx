@@ -103,7 +103,7 @@ export default async function BrandDetailPage({ params }: PageProps) {
                   tracking={{
                     kind: 'phone',
                     location: 'brand_detail_hero',
-                    phoneNumber: businessInfo.primaryPhone,
+                    contactSlot: 'primary_line',
                   }}
                   className="inline-flex items-center gap-2 rounded-lg bg-white hover:bg-slate-100 text-navy-950 px-5 py-3 text-sm font-bold transition-colors tabular-nums"
                 >

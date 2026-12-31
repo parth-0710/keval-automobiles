@@ -59,7 +59,7 @@ export function Navbar() {
           <div className="flex items-center gap-5 shrink-0 tabular-nums">
             <a
               href={formatTelHref(businessInfo.contacts[0].phones[0])}
-              onClick={() => trackPhoneClick('header_top_bar', businessInfo.contacts[0].phones[0])}
+              onClick={() => trackPhoneClick('header_top_bar', 'primary_line')}
               className="hover:text-white transition-colors inline-flex items-center gap-1.5"
             >
               <Phone className="h-3.5 w-3.5 text-accent-400" />
@@ -70,7 +70,7 @@ export function Navbar() {
             <span className="text-slate-600">|</span>
             <a
               href={formatTelHref(businessInfo.contacts[1].phones[0])}
-              onClick={() => trackPhoneClick('header_top_bar', businessInfo.contacts[1].phones[0])}
+              onClick={() => trackPhoneClick('header_top_bar', 'partner_line')}
               className="hover:text-white transition-colors inline-flex items-center gap-1.5"
             >
               <span>
@@ -122,7 +122,7 @@ export function Navbar() {
           <ThemeToggle />
           <a
             href={formatTelHref(businessInfo.primaryPhone)}
-            onClick={() => trackPhoneClick('header_cta', businessInfo.primaryPhone)}
+            onClick={() => trackPhoneClick('header_cta', 'primary_line')}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-navy-900 dark:text-slate-100 hover:border-brand-500 hover:text-royal-700 dark:hover:text-white text-sm font-semibold transition-colors tabular-nums"
           >
             <Phone className="h-4 w-4 text-accent-600 dark:text-accent-400" />
@@ -193,7 +193,7 @@ export function Navbar() {
             <div className="pt-4 mt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <a
                 href={formatTelHref(businessInfo.primaryPhone)}
-                onClick={() => trackPhoneClick('mobile_drawer', businessInfo.primaryPhone)}
+                onClick={() => trackPhoneClick('mobile_drawer', 'primary_line')}
                 className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-navy-900 dark:bg-slate-800 text-white font-semibold text-sm tabular-nums"
               >
                 <Phone className="h-4 w-4 text-accent-400" />

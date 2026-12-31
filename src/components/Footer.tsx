@@ -133,7 +133,7 @@ export function Footer() {
                       <TrackedLink
                         key={phone}
                         href={formatTelHref(phone)}
-                        tracking={{ kind: 'phone', location: 'footer_contact', phoneNumber: phone }}
+                        tracking={{ kind: 'phone', location: 'footer_contact', contactSlot: 'business_line' }}
                         className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors"
                       >
                         <Phone className="h-3.5 w-3.5 text-accent-400" />

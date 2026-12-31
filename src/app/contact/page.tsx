@@ -113,7 +113,7 @@ export default function ContactPage() {
                             tracking={{
                               kind: 'phone',
                               location: 'contact_page_card',
-                              phoneNumber: phone,
+                              contactSlot: 'business_line',
                             }}
                             className="inline-flex items-center gap-2 text-sm font-bold text-royal-700 dark:text-brand-300 hover:text-accent-600 dark:hover:text-accent-400 transition-colors"
                           >

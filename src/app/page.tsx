@@ -146,7 +146,7 @@ export default function HomePage() {
                 tracking={{
                   kind: 'phone',
                   location: 'hero_cta',
-                  phoneNumber: businessInfo.primaryPhone,
+                  contactSlot: 'primary_line',
                 }}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-white hover:bg-slate-100 text-navy-950 px-5 py-3.5 text-sm sm:text-[15px] font-bold transition-all tabular-nums whitespace-nowrap"
               >
@@ -424,7 +424,7 @@ export default function HomePage() {
                               tracking={{
                                 kind: 'phone',
                                 location: 'home_contact_card',
-                                phoneNumber: phone,
+                                contactSlot: 'business_line',
                               }}
                               className="inline-flex items-center gap-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-brand-500 px-3 py-1.5 text-xs font-semibold text-navy-900 dark:text-slate-100 transition-colors"
                             >
