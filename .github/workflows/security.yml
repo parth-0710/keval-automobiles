@@ -35,6 +35,9 @@ jobs:
       - name: Check for high and critical vulnerabilities
         run: npm audit --audit-level=high
 
+      - name: Generate Next.js route types
+        run: npx next typegen
+
       - name: TypeScript check
         run: npm run typecheck
 
