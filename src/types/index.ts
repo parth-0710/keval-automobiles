@@ -1,4 +1,10 @@
-import type { StaticImageData } from 'next/image';
+export type { Brand, BrandSlug, VerifiedBrand } from './brand';
+export type {
+  CategorySlug,
+  ProductCategory,
+  ProductItem,
+  VehicleCompatibility,
+} from './product';
 
 export interface ContactPerson {
   name: string;
@@ -49,48 +55,4 @@ export interface BusinessInfo {
   googleRating?: number;
   googleReviewCount?: number;
   verifiedReviews?: BusinessReview[];
-}
-
-export type CategorySlug =
-  | 'engine-parts'
-  | 'brake-system'
-  | 'clutch-transmission'
-  | 'suspension-steering'
-  | 'electrical-components'
-  | 'filters-lubricants'
-  | 'cooling-system'
-  | 'body-parts'
-  | 'accessories';
-
-export interface ProductCategory {
-  id: CategorySlug;
-  name: string;
-  shortName: string;
-  description: string;
-  image: StaticImageData;
-  iconName: string;
-  typicalItems: string[];
-}
-
-export interface ProductItem {
-  id: string;
-  sku: string;
-  name: string;
-  category: CategorySlug;
-  shortDescription: string;
-  description: string;
-  image: StaticImageData;
-  vehicleCompatibility: string[];
-  specifications: Record<string, string>;
-  unitLabel: string;
-  isFeatured?: boolean;
-  isSampleData: true;
-}
-
-export interface VerifiedBrand {
-  id: string;
-  name: string;
-  category: string;
-  description?: string;
-  logoUrl?: string;
 }

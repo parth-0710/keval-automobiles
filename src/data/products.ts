@@ -1,408 +1,360 @@
-import type { ProductItem } from '../types';
-import { categoriesById } from './categories';
+import type { BrandSlug } from '@/types/brand';
+import type { CategorySlug, ProductItem } from '@/types/product';
+
+import prodShockAbsorbers from '@/assets/prod-shock-absorbers.jpg';
+import prodSuspensionParts from '@/assets/prod-suspension-parts.jpg';
+import prodSteering from '@/assets/prod-steering.jpg';
+import prodWaterPump from '@/assets/prod-water-pump.jpg';
+import prodBelts from '@/assets/prod-belts.jpg';
+import catFilters from '@/assets/cat-filters.jpg';
+import catClutch from '@/assets/cat-clutch.jpg';
+import catBrakes from '@/assets/cat-brakes.jpg';
+import prodBrakeShoes from '@/assets/prod-brake-shoes.jpg';
+import prodBrakeOil from '@/assets/prod-brake-oil.jpg';
+import prodSparkPlugs from '@/assets/prod-spark-plugs.jpg';
+import prodIgnitionCoils from '@/assets/prod-ignition-coils.jpg';
+import prodHeadlight from '@/assets/prod-headlight.jpg';
+import prodTailLight from '@/assets/prod-tail-light.jpg';
+import prodWheelBearing from '@/assets/prod-wheel-bearing.jpg';
+import prodWiperBlades from '@/assets/prod-wiper-blades.jpg';
 
 /**
- * REPRESENTATIVE SAMPLE CATALOGUE DATA
- * These entries illustrate common car spare part categories supplied in wholesale trade.
- * Pricing, brand options, exact OEM part numbers, and live stock availability must be
- * confirmed directly with Keval Automobiles via WhatsApp or phone call.
+ * Actual wholesale product range supplied by Keval Automobiles for
+ * four-wheelers (cars). Zero fabricated prices, stock levels, part numbers,
+ * or unverified vehicle-specific compatibility claims.
  */
 export const products: ProductItem[] = [
-  // Engine Parts
+  // =========================================================================
+  // 1. SUSPENSION AND STEERING
+  // =========================================================================
   {
-    id: 'engine-piston-ring-set',
-    sku: 'KA-ENG-001',
-    name: 'Engine Piston & Ring Kit',
-    category: 'engine-parts',
-    shortDescription:
-      'Precision-machined aluminum alloy piston and ring kit for passenger car engine overhaul.',
-    description:
-      'Representative sample entry for engine overhaul piston and ring kits across popular hatchback, sedan, and compact SUV platforms. Confirm bore size, engine code, and brand preference via WhatsApp.',
-    image: categoriesById['engine-parts'].image,
-    vehicleCompatibility: ['Multi-brand Petrol Cars', 'Multi-brand Diesel Cars', 'Confirm by Engine / Chassis No.'],
-    specifications: {
-      'Component Type': 'Piston, Gudgeon Pin & Ring Set',
-      'Application': 'Engine Overhaul / Rebuild',
-      'Material Grade': 'Aluminum Alloy / Hardened Steel Rings',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Set / Wholesale',
-    isFeatured: true,
-    isSampleData: true,
-  },
-  {
-    id: 'engine-timing-gasket-kit',
-    sku: 'KA-ENG-002',
-    name: 'Full Engine Gasket & Timing Kit',
-    category: 'engine-parts',
-    shortDescription:
-      'Multi-layer steel cylinder head gasket and timing drive components for reliable sealing.',
-    description:
-      'Representative sample entry for cylinder head gaskets, overhaul gasket kits, and timing gear/belt assemblies. Share vehicle make, model, and fuel variant for wholesale quotes.',
-    image: categoriesById['engine-parts'].image,
-    vehicleCompatibility: ['Hatchbacks & Sedans', 'MPVs & Utility Vehicles', 'Confirm by Model Year'],
-    specifications: {
-      'Component Type': 'Head Gasket & Timing Assembly',
-      'Sealing Type': 'MLS / Composite Options',
-      'Order Type': 'Single Kit or Bulk Workshop Supply',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Kit / Wholesale',
-    isSampleData: true,
-  },
-
-  // Brake System Parts
-  {
-    id: 'brake-ventilated-disc-rotor',
-    sku: 'KA-BRK-001',
-    name: 'Ventilated Front Brake Disc Rotor',
-    category: 'brake-system',
-    shortDescription:
-      'High-carbon ventilated brake disc rotor designed for consistent heat dissipation and stopping power.',
-    description:
-      'Representative sample entry for solid and ventilated front/rear brake disc rotors supplied to workshops and spare parts retailers. Verify rotor diameter and PCD before ordering.',
-    image: categoriesById['brake-system'].image,
-    vehicleCompatibility: ['Popular Indian Hatchbacks', 'Sedans & Compact SUVs', 'Confirm by Variant'],
-    specifications: {
-      'Component Type': 'Ventilated Disc Rotor',
-      'Position': 'Front / Rear Options',
-      'Order Format': 'Supplied in Axle Pairs',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Pair / Wholesale',
-    isFeatured: true,
-    isSampleData: true,
-  },
-  {
-    id: 'brake-ceramic-pad-set',
-    sku: 'KA-BRK-002',
-    name: 'Front & Rear Brake Pad Set',
-    category: 'brake-system',
-    shortDescription:
-      'Low-noise disc brake pads engineered for smooth pedal feel and workshop replacement intervals.',
-    description:
-      'Representative sample entry for disc brake pad sets and rear brake shoes for everyday passenger cars and commercial utility vehicles. Ask for current brand options and bulk rates.',
-    image: categoriesById['brake-system'].image,
-    vehicleCompatibility: ['All Major Car Segments', 'ABS & Non-ABS Models', 'Confirm by Part Reference'],
-    specifications: {
-      'Component Type': 'Disc Brake Pad Set',
-      'Packaging': 'Axle Set (4 Pads)',
-      'Supply Type': 'Retailer & Garage Bulk Packs',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Set / Wholesale',
-    isFeatured: true,
-    isSampleData: true,
-  },
-
-  // Clutch & Transmission
-  {
-    id: 'clutch-complete-assembly-kit',
-    sku: 'KA-CLT-001',
-    name: 'Complete Clutch Plate & Cover Assembly',
-    category: 'clutch-transmission',
-    shortDescription:
-      'Matched friction clutch disc, pressure plate, and release bearing kit for smooth gear shifts.',
-    description:
-      'Representative sample entry for complete clutch replacement kits (plate, cover, and bearing options) for manual-transmission passenger cars and taxis.',
-    image: categoriesById['clutch-transmission'].image,
-    vehicleCompatibility: ['Manual Petrol Cars', 'Manual Diesel Cars', 'Confirm by Engine Capacity'],
-    specifications: {
-      'Component Type': '2-Piece / 3-Piece Clutch Kit',
-      'Transmission': 'Manual Gearbox',
-      'Availability': 'Confirm Live Stock on WhatsApp',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Kit / Wholesale',
-    isFeatured: true,
-    isSampleData: true,
-  },
-  {
-    id: 'clutch-release-bearing',
-    sku: 'KA-CLT-002',
-    name: 'Clutch Release Bearing & Cable',
-    category: 'clutch-transmission',
-    shortDescription:
-      'Precision-sealed throw-out bearing and concentric slave cylinder options for smooth actuation.',
-    description:
-      'Representative sample entry for clutch release bearings, clutch cables, master cylinders, and slave cylinders. Confirm hydraulic vs. cable setup before ordering.',
-    image: categoriesById['clutch-transmission'].image,
-    vehicleCompatibility: ['Hydraulic Clutch Models', 'Cable Clutch Models', 'Confirm by Chassis No.'],
-    specifications: {
-      'Component Type': 'Release Bearing / Actuation',
-      'Bearing Type': 'Mechanical / CSC Options',
-      'Wholesale Supply': 'Individual or Box Quantities',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Unit / Wholesale',
-    isSampleData: true,
-  },
-
-  // Suspension & Steering
-  {
-    id: 'suspension-shock-absorber-set',
-    sku: 'KA-SUS-001',
-    name: 'Front & Rear Shock Absorber Struts',
+    id: 'monroe-shock-absorbers',
+    slug: 'monroe-shock-absorbers',
+    name: 'Monroe Shock Absorbers',
+    brandId: 'monroe',
     category: 'suspension-steering',
     shortDescription:
-      'Gas-filled and hydraulic shock absorber struts for balanced ride comfort and road stability.',
+      'Wholesale Monroe shock absorbers for four-wheeler ride control, damping stability, and suspension replacement.',
     description:
-      'Representative sample entry for front MacPherson strut assemblies, rear shock absorbers, and coil spring pairings for city and highway driving conditions.',
-    image: categoriesById['suspension-steering'].image,
-    vehicleCompatibility: ['Hatchbacks', 'Sedans & SUVs', 'Confirm Left/Right Part'],
-    specifications: {
-      'Component Type': 'Shock Absorber / Strut',
-      'Mounting': 'Front & Rear Options',
-      'Supply Format': 'Single Side or Matched Pair',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Pair / Wholesale',
+      'Keval Automobiles supplies Monroe shock absorbers for four-wheeler (car) wholesale requirements across retailers, garages, and workshops. Share your vehicle make, model, and front/rear requirement on WhatsApp to confirm availability and wholesale pricing.',
+    image: prodShockAbsorbers,
+    imageAlt: 'Illustrative automotive gas shock absorbers — Monroe Shock Absorbers',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm specific model on enquiry',
     isFeatured: true,
-    isSampleData: true,
   },
   {
-    id: 'suspension-control-arm-tie-rod',
-    sku: 'KA-SUS-002',
-    name: 'Lower Control Arm & Tie Rod End Set',
+    id: 'qh-suspension-parts',
+    slug: 'qh-suspension-parts',
+    name: 'QH Suspension Parts',
+    brandId: 'qh-suspension',
     category: 'suspension-steering',
     shortDescription:
-      'Forged lower arms with integrated ball joints, tie rod ends, and rack ends for steering precision.',
+      'Four-wheeler suspension components from QH Suspension (QH Talbros) for steering and chassis repair.',
     description:
-      'Representative sample entry for complete front suspension overhaul components including wishbone arms, tie rod ends, stabilizer links, and rubber mounting bushes.',
-    image: categoriesById['suspension-steering'].image,
-    vehicleCompatibility: ['Multi-brand Car Platforms', 'Confirm LH / RH Orientation'],
-    specifications: {
-      'Component Type': 'Control Arm, Ball Joint & Tie Rod',
-      'Position': 'Left-Hand & Right-Hand',
-      'Application': 'Steering & Alignment Repair',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Piece / Set',
-    isSampleData: true,
-  },
-
-  // Electrical Components
-  {
-    id: 'electrical-alternator-assembly',
-    sku: 'KA-ELC-001',
-    name: 'Alternator & Starter Motor Assembly',
-    category: 'electrical-components',
-    shortDescription:
-      '12V charging alternators and starter motors built for dependable daily cranking and output.',
-    description:
-      'Representative sample entry for complete alternator assemblies, starter motors, voltage regulators, and solenoid switches. Share existing part number or vehicle specs to verify amperage.',
-    image: categoriesById['electrical-components'].image,
-    vehicleCompatibility: ['12V Passenger Cars', 'Petrol & Diesel Variants', 'Confirm Amperage Rating'],
-    specifications: {
-      'Voltage': '12V Automotive System',
-      'Component Type': 'Charging & Starting Assemblies',
-      'Verification': 'Match Mounting & Connector Type',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Unit / Wholesale',
+      'Wholesale QH Suspension components supplied by Keval Automobiles for four-wheeler garages, mechanics, and spare parts dealers. Contact us with your required component type and car details for wholesale rates.',
+    image: prodSuspensionParts,
+    imageAlt: 'Illustrative automotive suspension control arm, ball joints, and tie rod ends — QH Suspension Parts',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm specific model on enquiry',
     isFeatured: true,
-    isSampleData: true,
   },
   {
-    id: 'electrical-ignition-spark-plugs',
-    sku: 'KA-ELC-002',
-    name: 'Ignition Coil Pack & Spark Plug Set',
-    category: 'electrical-components',
+    id: 'rane-steering-assemblies',
+    slug: 'rane-steering-assemblies',
+    name: 'Rane Steering Assemblies',
+    brandId: 'rane',
+    category: 'suspension-steering',
     shortDescription:
-      'High-voltage ignition coils and precision spark plugs for smooth starting and clean combustion.',
+      'Rane four-wheeler steering assemblies for dependable steering response and workshop replacement.',
     description:
-      'Representative sample entry for pencil coils, distributor coil packs, standard/iridium spark plugs, and glow plugs for diesel engines.',
-    image: categoriesById['electrical-components'].image,
-    vehicleCompatibility: ['Petrol Ignition Systems', 'CNG Compatible Variants', 'Diesel Glow Plug Options'],
-    specifications: {
-      'Component Type': 'Ignition Coils & Spark Plugs',
-      'Packaging': 'Single Piece / Set of 3 or 4',
-      'Supply Type': 'Garage & Retailer Wholesale',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Set / Wholesale',
-    isSampleData: true,
-  },
-
-  // Filters & Lubricants
-  {
-    id: 'filters-periodic-service-kit',
-    sku: 'KA-FLT-001',
-    name: 'Periodic Service Filter Kit (Oil, Air & Cabin)',
-    category: 'filters-lubricants',
-    shortDescription:
-      'All-in-one replacement filter set covering spin-on/cartridge oil, engine air, and cabin AC filters.',
-    description:
-      'Representative sample entry for regular car maintenance filter kits supplied in workshop-ready sets or individual bulk cartons.',
-    image: categoriesById['filters-lubricants'].image,
-    vehicleCompatibility: ['All Passenger Car Models', 'Petrol, Diesel & CNG'],
-    specifications: {
-      'Included Items': 'Oil, Air & Cabin Filter Options',
-      'Media Type': 'Pleated Cellulose / Synthetic Blend',
-      'Order Type': 'Carton or Service-Kit Lots',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Kit / Carton',
+      'Keval Automobiles deals in Rane steering assemblies for four-wheelers on a wholesale enquiry basis. Share your car model and manual/power steering details via WhatsApp or phone to check availability.',
+    image: prodSteering,
+    imageAlt: 'Illustrative automotive rack-and-pinion steering assembly — Rane Steering Assemblies',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm specific model on enquiry',
     isFeatured: true,
-    isSampleData: true,
-  },
-  {
-    id: 'lubricants-engine-oil-fluids',
-    sku: 'KA-FLT-002',
-    name: 'Automotive Engine Oils & Service Fluids',
-    category: 'filters-lubricants',
-    shortDescription:
-      'Engine oil, gear oil, brake fluid, and coolant supply enquiry for workshops and retailers.',
-    description:
-      'Representative sample entry for standard viscosity grades (0W-20, 5W-30, 5W-40, 15W-40) and automotive service fluids. Confirm available viscosity grades and pack sizes via WhatsApp.',
-    image: categoriesById['filters-lubricants'].image,
-    vehicleCompatibility: ['Petrol & Diesel Passenger Cars', 'Manual & Automatic Gearboxes'],
-    specifications: {
-      'Product Range': 'Engine Oil, Coolant & Brake Fluid',
-      'Pack Sizes': 'Confirm Retail & Workshop Packs',
-      'Pricing': 'Wholesale Rate on Direct Enquiry',
-      'Catalogue Note': 'Sample Listing — Confirm Available Grades',
-    },
-    unitLabel: 'Per Bottle / Case',
-    isSampleData: true,
   },
 
-  // Cooling System
+  // =========================================================================
+  // 2. ENGINE AND COOLING SYSTEM
+  // =========================================================================
   {
-    id: 'cooling-radiator-water-pump',
-    sku: 'KA-COL-001',
-    name: 'Aluminum Radiator & Water Pump Assembly',
-    category: 'cooling-system',
+    id: 'gates-water-pumps',
+    slug: 'gates-water-pumps',
+    name: 'Gates Water Pumps',
+    brandId: 'gates',
+    category: 'engine-cooling',
     shortDescription:
-      'High-efficiency aluminum radiator cores and precision water pumps for reliable engine cooling.',
+      'Gates automotive water pumps designed for dependable four-wheeler engine coolant circulation.',
     description:
-      'Representative sample entry for complete radiator assemblies, AC condensers, cooling fan motors, and belt-driven water pumps across major passenger car models.',
-    image: categoriesById['cooling-system'].image,
-    vehicleCompatibility: ['Manual & Automatic Radiators', 'Petrol & Diesel Cooling Systems'],
-    specifications: {
-      'Component Type': 'Radiator Core / Water Pump',
-      'Construction': 'Aluminum Core / Molded Tanks',
-      'Verification': 'Confirm Transmission Cooler Lines',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Unit / Wholesale',
+      'Wholesale Gates water pumps for four-wheeler engine cooling systems supplied to workshops and spare parts dealers. Reach out with vehicle details to confirm fitment and wholesale pricing.',
+    image: prodWaterPump,
+    imageAlt: 'Illustrative automotive aluminum water pump with impeller — Gates Water Pumps',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm specific model on enquiry',
     isFeatured: true,
-    isSampleData: true,
   },
   {
-    id: 'cooling-thermostat-hose-kit',
-    sku: 'KA-COL-002',
-    name: 'Thermostat Housing & Coolant Hose Set',
-    category: 'cooling-system',
+    id: 'continental-automotive-belts',
+    slug: 'continental-automotive-belts',
+    name: 'Continental Automotive Belts',
+    brandId: 'continental',
+    category: 'engine-cooling',
     shortDescription:
-      'Temperature-rated thermostat valves, housings, and reinforced rubber upper/lower radiator hoses.',
+      'Continental automotive belts for four-wheeler engine timing and accessory drive systems.',
     description:
-      'Representative sample entry for coolant thermostat assemblies, flange housings, radiator caps, and molded EPDM rubber coolant hoses.',
-    image: categoriesById['cooling-system'].image,
-    vehicleCompatibility: ['Multi-brand Car Cooling Loops', 'Confirm Engine Code'],
-    specifications: {
-      'Component Type': 'Thermostat, Flange & Hose Kit',
-      'Material': 'Heat-Resistant EPDM / Alloy / Polymer',
-      'Order Format': 'Individual or Workshop Sets',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Piece / Set',
-    isSampleData: true,
-  },
-
-  // Body Parts
-  {
-    id: 'body-headlamp-side-mirror',
-    sku: 'KA-BDY-001',
-    name: 'Headlamp Assembly & Wing Mirror Housing',
-    category: 'body-parts',
-    shortDescription:
-      'Replacement projector/halogen headlamp assemblies, tail lamps, and left/right side-view mirrors.',
-    description:
-      'Representative sample entry for exterior lighting assemblies and power/manual ORVM side mirrors for accident repair and body shop requirements.',
-    image: categoriesById['body-parts'].image,
-    vehicleCompatibility: ['Body Shop & Accident Repairs', 'Confirm Side (LH/RH) & Model Year'],
-    specifications: {
-      'Component Type': 'Headlamp, Tail Lamp & ORVM',
-      'Orientation': 'Driver Side / Co-Driver Side',
-      'Packaging': 'Protective Corrugated Boxing',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Piece / Pair',
-    isSampleData: true,
+      'Keval Automobiles supplies Continental automotive belts in wholesale for four-wheelers. Share your belt specification or car model on WhatsApp to confirm availability and wholesale pricing.',
+    image: prodBelts,
+    imageAlt: 'Illustrative automotive serpentine and timing rubber belts — Continental Automotive Belts',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm specific model on enquiry',
+    isFeatured: true,
   },
   {
-    id: 'body-front-grille-panels',
-    sku: 'KA-BDY-002',
-    name: 'Front Grille & Exterior Trim Panels',
-    category: 'body-parts',
+    id: 'uno-minda-filters',
+    slug: 'uno-minda-filters',
+    name: 'Uno Minda Filters',
+    brandId: 'uno-minda',
+    category: 'engine-cooling',
     shortDescription:
-      'Direct-fit front radiator grilles, fog lamp covers, bumper brackets, and exterior body trims.',
+      'Wholesale Uno Minda automotive filters for four-wheeler periodic maintenance and servicing.',
     description:
-      'Representative sample entry for replacement front grilles, bumper support brackets, moldings, and exterior sheet-metal/plastic body components.',
-    image: categoriesById['body-parts'].image,
-    vehicleCompatibility: ['Multi-brand Passenger Cars', 'Confirm Pre-Facelift / Facelift'],
-    specifications: {
-      'Component Type': 'Exterior Body Trim & Grilles',
-      'Finish': 'Unpainted / Primed / Matte Black',
-      'Wholesale Note': 'Bulk Enquiry for Body Shops',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Piece / Wholesale',
-    isSampleData: true,
+      'Uno Minda automotive filters supplied by Keval Automobiles for four-wheeler garages, mechanics, and spare parts retailers. Contact us directly with your car model and filter type for wholesale rates.',
+    image: catFilters,
+    imageAlt: 'Illustrative automotive oil, air, and cabin filters — Uno Minda Filters',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm specific model on enquiry',
+    isFeatured: true,
   },
 
-  // Accessories
+  // =========================================================================
+  // 3. CLUTCH AND TRANSMISSION
+  // =========================================================================
   {
-    id: 'acc-wiper-blades-set',
-    sku: 'KA-ACC-001',
-    name: 'Frameless Silicone Wiper Blade Pair',
-    category: 'accessories',
+    id: 'valeo-clutch-sets',
+    slug: 'valeo-clutch-sets',
+    name: 'Valeo Clutch Sets',
+    brandId: 'valeo',
+    category: 'clutch-transmission',
     shortDescription:
-      'Streak-free all-weather windshield wiper blades available in standard hook and multi-fit lengths.',
+      'Valeo clutch sets for smooth engagement and reliable four-wheeler drivetrain performance.',
     description:
-      'Representative sample entry for frameless and conventional front/rear wiper blade pairs stocked in standard automotive inch sizes for retail counters.',
-    image: categoriesById['accessories'].image,
-    vehicleCompatibility: ['Universal & Vehicle-Specific Sizes', '12" to 26" Standard Lengths'],
-    specifications: {
-      'Component Type': 'Windshield Wiper Blades',
-      'Blade Style': 'Frameless / Hybrid / Frame',
-      'Wholesale Format': 'Size-Assorted Counter Packs',
-      'Catalogue Note': 'Sample Listing — Confirm Available Sizes',
-    },
-    unitLabel: 'Per Pair / Pack',
-    isSampleData: true,
+      'Wholesale Valeo clutch sets supplied by Keval Automobiles for passenger cars and four-wheelers. Enquire via WhatsApp or call with your vehicle make, model, and fuel type to check availability.',
+    image: catClutch,
+    imageAlt: 'Illustrative automotive clutch pressure plate, disc, and release bearing — Valeo Clutch Sets',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm specific model on enquiry',
+    isFeatured: true,
+  },
+
+  // =========================================================================
+  // 4. BRAKING SYSTEM
+  // =========================================================================
+  {
+    id: 'uno-minda-brake-pads',
+    slug: 'uno-minda-brake-pads',
+    name: 'Uno Minda Brake Pads',
+    brandId: 'uno-minda',
+    category: 'brake-system',
+    shortDescription:
+      'Uno Minda four-wheeler disc brake pads supplied in wholesale for routine braking maintenance.',
+    description:
+      'Keval Automobiles supplies Uno Minda brake pads for four-wheelers on wholesale enquiry. Share your vehicle details and axle position (front/rear) to confirm availability and pricing.',
+    image: catBrakes,
+    imageAlt: 'Illustrative automotive disc brake pads and rotor — Uno Minda Brake Pads',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm specific model on enquiry',
+    isFeatured: true,
   },
   {
-    id: 'acc-interior-trim-essentials',
-    sku: 'KA-ACC-002',
-    name: 'Interior Utility & Protection Accessories',
-    category: 'accessories',
+    id: 'uno-minda-brake-shoes',
+    slug: 'uno-minda-brake-shoes',
+    name: 'Uno Minda Brake Shoes',
+    brandId: 'uno-minda',
+    category: 'brake-system',
     shortDescription:
-      'Steering covers, pedal pads, floor mat sets, and everyday interior/exterior car accessories.',
+      'Uno Minda drum brake shoes for reliable four-wheeler rear braking system replacement.',
     description:
-      'Representative sample entry for interior cabin accessories and practical exterior add-ons suitable for auto accessory shops and multi-brand garages.',
-    image: categoriesById['accessories'].image,
-    vehicleCompatibility: ['Universal Fit Options', 'Model-Specific Trim Sets'],
-    specifications: {
-      'Component Type': 'Cabin & Exterior Accessories',
-      'Supply Type': 'Retailer & Workshop Bulk Orders',
-      'Availability': 'Confirm Models on WhatsApp',
-      'Catalogue Note': 'Sample Listing — Confirm Exact Fitment',
-    },
-    unitLabel: 'Per Set / Pack',
-    isSampleData: true,
+      'Wholesale Uno Minda brake shoes supplied to garages, mechanics, and spare parts shops across Rajkot and nearby regions. Enquire on WhatsApp with car model details for pricing.',
+    image: prodBrakeShoes,
+    imageAlt: 'Illustrative automotive rear drum brake shoes — Uno Minda Brake Shoes',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm specific model on enquiry',
+  },
+  {
+    id: 'kbx-brake-oil',
+    slug: 'kbx-brake-oil',
+    name: 'KBX Brake Oil',
+    brandId: 'kbx',
+    category: 'brake-system',
+    shortDescription:
+      'KBX brake oil for four-wheeler hydraulic braking systems, available on wholesale enquiry.',
+    description:
+      'Keval Automobiles supplies KBX brake oil for automotive workshops and spare parts counters. Contact us directly to confirm available specifications and pack sizes.',
+    image: prodBrakeOil,
+    imageAlt: 'Illustrative automotive brake fluid container and oil — KBX Brake Oil',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm grade and pack size on enquiry',
+  },
+
+  // =========================================================================
+  // 5. ELECTRICAL AND IGNITION
+  // =========================================================================
+  {
+    id: 'ngk-spark-plugs',
+    slug: 'ngk-spark-plugs',
+    name: 'NGK Spark Plugs',
+    brandId: 'ngk',
+    category: 'electrical-ignition',
+    shortDescription:
+      'NGK spark plugs supplied in wholesale for reliable four-wheeler petrol ignition performance.',
+    description:
+      'Keval Automobiles supplies NGK spark plugs for four-wheeler workshops and retailers. Share your vehicle model or plug reference on WhatsApp to confirm availability and wholesale pricing.',
+    image: prodSparkPlugs,
+    imageAlt: 'Illustrative automotive spark plugs — NGK Spark Plugs',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm specific model on enquiry',
+    isFeatured: true,
+  },
+  {
+    id: 'ngk-ignition-coils',
+    slug: 'ngk-ignition-coils',
+    name: 'NGK Ignition Coils',
+    brandId: 'ngk',
+    category: 'electrical-ignition',
+    shortDescription:
+      'Wholesale NGK ignition coils for consistent spark energy and dependable engine ignition.',
+    description:
+      'NGK ignition coils supplied on wholesale enquiry for four-wheeler garages and spare parts dealers. Contact us with your vehicle details to confirm exact fitment.',
+    image: prodIgnitionCoils,
+    imageAlt: 'Illustrative automotive ignition coil packs — NGK Ignition Coils',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm specific model on enquiry',
+  },
+  {
+    id: 'champion-spark-plugs',
+    slug: 'champion-spark-plugs',
+    name: 'Champion Spark Plugs',
+    brandId: 'champion',
+    category: 'electrical-ignition',
+    shortDescription:
+      'Champion spark plugs for four-wheeler ignition maintenance and wholesale workshop supply.',
+    description:
+      'Keval Automobiles deals in Champion spark plugs for four-wheelers on a wholesale enquiry basis. Reach out directly on WhatsApp or call for current availability and rates.',
+    image: prodSparkPlugs,
+    imageAlt: 'Illustrative automotive spark plugs — Champion Spark Plugs',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm specific model on enquiry',
+  },
+  {
+    id: 'champion-ignition-coils',
+    slug: 'champion-ignition-coils',
+    name: 'Champion Ignition Coils',
+    brandId: 'champion',
+    category: 'electrical-ignition',
+    shortDescription:
+      'Champion ignition coils supplied in wholesale for four-wheeler ignition system servicing.',
+    description:
+      'Wholesale Champion ignition coils available for enquiry through Keval Automobiles. Share your car make and model to confirm pricing and availability.',
+    image: prodIgnitionCoils,
+    imageAlt: 'Illustrative automotive ignition coil packs — Champion Ignition Coils',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm specific model on enquiry',
+  },
+  {
+    id: 'uno-minda-headlights',
+    slug: 'uno-minda-headlights',
+    name: 'Uno Minda Headlights',
+    brandId: 'uno-minda',
+    category: 'electrical-ignition',
+    shortDescription:
+      'Uno Minda four-wheeler headlight assemblies for body shops, garages, and spare parts dealers.',
+    description:
+      'Keval Automobiles supplies Uno Minda headlights for four-wheelers on wholesale enquiry. Specify car model, model year, and left/right side when enquiring on WhatsApp.',
+    image: prodHeadlight,
+    imageAlt: 'Illustrative automotive LED projector headlight assembly — Uno Minda Headlights',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm side and model year on enquiry',
+  },
+  {
+    id: 'uno-minda-tail-lights',
+    slug: 'uno-minda-tail-lights',
+    name: 'Uno Minda Tail Lights',
+    brandId: 'uno-minda',
+    category: 'electrical-ignition',
+    shortDescription:
+      'Uno Minda four-wheeler tail light assemblies supplied on wholesale enquiry.',
+    description:
+      'Wholesale Uno Minda tail light assemblies for four-wheelers. Contact Keval Automobiles with vehicle model, year, and LH/RH side to confirm availability and pricing.',
+    image: prodTailLight,
+    imageAlt: 'Illustrative automotive LED tail light assembly — Uno Minda Tail Lights',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm side and model year on enquiry',
+  },
+
+  // =========================================================================
+  // 6. WHEEL AND BEARING COMPONENTS
+  // =========================================================================
+  {
+    id: 'fag-wheel-bearings',
+    slug: 'fag-wheel-bearings',
+    name: 'FAG Wheel Bearings',
+    brandId: 'fag',
+    category: 'wheel-bearings',
+    shortDescription:
+      'Precision FAG wheel bearings supplied in wholesale for four-wheeler hub and axle repair.',
+    description:
+      'Keval Automobiles supplies FAG wheel bearings for four-wheelers across dealers, garages, and workshops. Enquire on WhatsApp with your vehicle model or bearing dimensions for wholesale rates.',
+    image: prodWheelBearing,
+    imageAlt: 'Illustrative automotive wheel hub bearing assembly — FAG Wheel Bearings',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm front/rear hub on enquiry',
+    isFeatured: true,
+  },
+
+  // =========================================================================
+  // 7. WIPER AND VISIBILITY
+  // =========================================================================
+  {
+    id: 'spark-minda-wiper-blades',
+    slug: 'spark-minda-wiper-blades',
+    name: 'Spark Minda Wiper Blades',
+    brandId: 'spark-minda',
+    category: 'wiper-visibility',
+    shortDescription:
+      'Spark Minda windshield wiper blades for clear all-weather four-wheeler visibility.',
+    description:
+      'Wholesale Spark Minda wiper blades supplied by Keval Automobiles for spare parts counters and workshops. Share required blade lengths or vehicle model on WhatsApp for wholesale pricing.',
+    image: prodWiperBlades,
+    imageAlt: 'Illustrative automotive windshield wiper blades — Spark Minda Wiper Blades',
+    isIllustrativeImage: true,
+    applicationScope: 'Four-wheelers (Cars) — confirm blade size on enquiry',
+    isFeatured: true,
   },
 ];
 
 export const featuredProducts = products.filter((p) => p.isFeatured);
 
 export function getProductById(id: string): ProductItem | undefined {
-  return products.find((p) => p.id === id);
+  return products.find((p) => p.id === id || p.slug === id);
 }
 
-export function getRelatedProducts(product: ProductItem, limit = 3): ProductItem[] {
+export function getProductsByBrand(brandId: BrandSlug): ProductItem[] {
+  return products.filter((p) => p.brandId === brandId);
+}
+
+export function getProductsByCategory(categoryId: CategorySlug): ProductItem[] {
+  return products.filter((p) => p.category === categoryId);
+}
+
+export function getRelatedProducts(product: ProductItem, limit = 4): ProductItem[] {
   const sameCategory = products.filter((p) => p.category === product.category && p.id !== product.id);
-  const others = products.filter((p) => p.category !== product.category && p.isFeatured);
-  return [...sameCategory, ...others].slice(0, limit);
+  const sameBrand = products.filter(
+    (p) => p.brandId === product.brandId && p.id !== product.id && p.category !== product.category
+  );
+  const others = products.filter(
+    (p) => p.id !== product.id && p.category !== product.category && p.brandId !== product.brandId
+  );
+  return [...sameCategory, ...sameBrand, ...others].slice(0, limit);
 }

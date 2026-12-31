@@ -274,13 +274,13 @@ export default function AboutPage() {
               <SectionHeading
                 eyebrow="Supply Scope"
                 title="Categories We Cover"
-                description="Enquire across any of these nine passenger car spare parts categories."
+                description="Enquire across our seven organized four-wheeler spare parts categories."
               />
               <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {categories.map((cat) => (
                   <Link
                     key={cat.id}
-                    href={`/products?category=${cat.id}`}
+                    href={`/categories/${cat.slug}`}
                     className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 bg-white dark:bg-navy-900 px-4 py-3.5 text-sm font-semibold text-navy-900 dark:text-slate-100 hover:text-royal-700 dark:hover:text-brand-300 transition-colors"
                   >
                     <span>{cat.name}</span>

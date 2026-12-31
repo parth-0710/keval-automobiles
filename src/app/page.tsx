@@ -21,7 +21,8 @@ import heroParts from '@/assets/hero-parts.jpg';
 import { businessInfo } from '@/data/business';
 import { categories } from '@/data/categories';
 import { featuredProducts, products } from '@/data/products';
-import { verifiedBrands } from '@/data/brands';
+import { brands } from '@/data/brands';
+import { BrandLogoBadge } from '@/components/brands/BrandLogoBadge';
 import { CategoryCard } from '@/components/CategoryCard';
 import { ProductCard } from '@/components/ProductCard';
 import { SectionHeading } from '@/components/SectionHeading';
@@ -182,14 +183,14 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Product Categories"
-            title="Complete Car Spare Parts Range"
-            description="Explore our nine core wholesale automotive spare part categories. Select any category to view representative sample items and request live pricing."
+            title="Four-Wheeler Spare Parts Range"
+            description="Explore our seven organized wholesale spare part categories covering suspension, engine & cooling, clutch, braking, ignition & lighting, bearings, and wipers."
             action={
               <Link
-                href="/products"
+                href="/categories"
                 className="inline-flex items-center gap-2 text-sm font-bold text-royal-700 dark:text-brand-300 hover:text-accent-600 dark:hover:text-accent-400 transition-colors"
               >
-                <span>View full catalogue</span>
+                <span>View all categories</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             }
@@ -207,7 +208,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FEATURED / SAMPLE PRODUCTS */}
+      {/* FEATURED PRODUCTS */}
       <section className="py-16 sm:py-20 bg-white dark:bg-[#0B1224] border-y border-slate-200/80 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
@@ -228,9 +229,9 @@ export default function HomePage() {
           <div className="mt-6 rounded-lg border border-brand-100 dark:border-brand-500/30 bg-brand-50/70 dark:bg-brand-500/10 px-4 py-3 text-xs sm:text-sm text-royal-700 dark:text-slate-200 flex items-start gap-2.5">
             <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-brand-600 dark:text-brand-300" />
             <p>
-              <strong>Sample Catalogue Notice:</strong> Items below are representative examples to
-              make enquiries easier. Contact Keval Automobiles directly to confirm exact brand
-              options, fitment, live stock, and wholesale pricing.
+              <strong>Wholesale Enquiry Only:</strong> Contact Keval Automobiles directly via
+              WhatsApp or phone with your car make, model, and requirement to confirm availability,
+              exact fitment, and wholesale pricing.
             </p>
           </div>
 
@@ -269,90 +270,52 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* BRANDS SECTION (Strictly Verified Only) */}
+      {/* BRANDS WE DEAL IN (12 Official Brand Logos) */}
       <section className="py-16 sm:py-20 bg-navy-900 text-white bg-tech-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          {verifiedBrands.length > 0 ? (
-            <>
-              <SectionHeading
-                eyebrow="Verified from Shop Profile"
-                title="Brands Shown in Our Shop Gallery"
-                description="Brands directly visible in owner-uploaded photos on Keval Automobiles' Google Business Profile. Enquire on WhatsApp for additional brands and OEM part numbers."
-                theme="dark"
-                align="center"
-              />
-              <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
-                {verifiedBrands.map((brand) => (
-                  <div
-                    key={brand.id}
-                    className="rounded-xl bg-white/5 border border-white/15 px-6 py-7 text-center hover:bg-white/10 transition-colors"
-                  >
-                    <p className="font-display font-extrabold text-2xl tracking-tight text-white">
-                      {brand.name}
-                    </p>
-                    <p className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-accent-400">
-                      {brand.category}
-                    </p>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <TrackedLink
-                  href={generalWhatsApp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  tracking={{ kind: 'whatsapp', location: 'home_brands_section' }}
-                  className="inline-flex items-center gap-2 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white px-5 py-3 text-sm font-bold transition-colors"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Ask About Other Brands</span>
-                </TrackedLink>
-                <Link
-                  href="/brands"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/25 hover:border-white/50 px-5 py-3 text-sm font-semibold text-white transition-colors"
-                >
-                  <span>View Brands Page</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </>
-          ) : (
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-              <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-accent-400 mb-3">
-                  <span className="inline-block w-5 h-0.5 bg-accent-400" />
-                  Brands &amp; Availability
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-                  Looking for a Specific Brand or OEM Part Number?
-                </h2>
-                <p className="mt-3 text-slate-300 leading-relaxed">
-                  We publish only brands explicitly confirmed by our shop. Tell us your car make,
-                  model, or preferred brand on WhatsApp or call us directly to check what we
-                  currently supply in wholesale.
+          <SectionHeading
+            eyebrow="Leading Manufacturers"
+            title="Brands We Deal In"
+            description="Select any manufacturer below to browse the exact four-wheeler spare parts supplied by Keval Automobiles."
+            theme="dark"
+            align="center"
+          />
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            {brands.map((brand) => (
+              <Link
+                key={brand.id}
+                href={`/brands/${brand.slug}`}
+                className="group flex flex-col items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-accent-400/60 p-4 text-center transition-all"
+              >
+                <BrandLogoBadge brand={brand} size="sm" className="w-full" />
+                <p className="mt-2.5 font-display font-bold text-xs text-white group-hover:text-accent-400 transition-colors">
+                  {brand.name}
                 </p>
-              </div>
-              <div className="flex flex-wrap gap-3 shrink-0">
-                <TrackedLink
-                  href={generalWhatsApp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  tracking={{ kind: 'whatsapp', location: 'home_brands_empty' }}
-                  className="inline-flex items-center gap-2 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white px-5 py-3 text-sm font-bold transition-colors"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Check Brand Availability</span>
-                </TrackedLink>
-                <Link
-                  href="/brands"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/25 hover:border-white/50 px-5 py-3 text-sm font-semibold text-white transition-colors"
-                >
-                  <span>Brands Page</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          )}
+                <p className="mt-0.5 text-[10px] text-slate-400 line-clamp-1">
+                  {brand.shortTagline}
+                </p>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/brands"
+              className="inline-flex items-center gap-2 rounded-lg bg-white hover:bg-slate-100 text-navy-950 px-5 py-3 text-sm font-bold transition-colors"
+            >
+              <span>Explore All 12 Brands</span>
+              <ArrowRight className="h-4 w-4 text-accent-600" />
+            </Link>
+            <TrackedLink
+              href={generalWhatsApp}
+              target="_blank"
+              rel="noopener noreferrer"
+              tracking={{ kind: 'whatsapp', location: 'home_brands_section' }}
+              className="inline-flex items-center gap-2 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white px-5 py-3 text-sm font-bold transition-colors"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>Enquire on WhatsApp</span>
+            </TrackedLink>
+          </div>
         </div>
       </section>
 

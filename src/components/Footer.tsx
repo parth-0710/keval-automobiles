@@ -16,12 +16,13 @@ const quickLinks = [
 ];
 
 const categoryShortcuts = [
-  { href: '/products?category=engine-parts', label: 'Engine Parts' },
-  { href: '/products?category=brake-system', label: 'Brake System Parts' },
-  { href: '/products?category=clutch-transmission', label: 'Clutch & Transmission' },
-  { href: '/products?category=suspension-steering', label: 'Suspension & Steering' },
-  { href: '/products?category=electrical-components', label: 'Electrical Components' },
-  { href: '/products?category=filters-lubricants', label: 'Filters & Lubricants' },
+  { href: '/categories/suspension-steering', label: 'Suspension & Steering' },
+  { href: '/categories/engine-cooling', label: 'Engine & Cooling System' },
+  { href: '/categories/clutch-transmission', label: 'Clutch & Transmission' },
+  { href: '/categories/brake-system', label: 'Braking System' },
+  { href: '/categories/electrical-ignition', label: 'Electrical & Ignition' },
+  { href: '/categories/wheel-bearings', label: 'Wheel Bearings' },
+  { href: '/categories/wiper-visibility', label: 'Wiper & Visibility' },
 ];
 
 export function Footer() {
@@ -150,7 +151,8 @@ export function Footer() {
         <div className="mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 sm:pr-48">
           <p>&copy; {year} {businessInfo.name}. All rights reserved.</p>
           <p>
-            Sample catalogue images and product descriptions are for wholesale enquiry reference only.
+            Product images are illustrative where unbranded. Confirm availability, fitment, and
+            wholesale pricing directly via call or WhatsApp.
           </p>
         </div>
       </div>

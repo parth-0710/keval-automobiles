@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
               <p>
                 When configured with a Measurement ID, this website uses Google Analytics 4 solely
                 to understand aggregate traffic and button interactions (such as WhatsApp, phone,
-                and sample product enquiry clicks). Analytics cookies are{' '}
+                and product enquiry clicks). Analytics cookies are{' '}
                 <strong className="text-navy-900 dark:text-white">disabled by default</strong> until you choose
                 &ldquo;Accept Analytics&rdquo; on our cookie notice. IP anonymization is enabled,
                 and advertising storage/signals remain disabled.

@@ -6,15 +6,15 @@ import { JsonLd } from '@/components/JsonLd';
 import { createPageMetadata, getBreadcrumbSchema } from '@/lib/seo';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Spare Parts Catalogue',
+  title: 'Spare Parts Catalogue — 12 Brands, 7 Categories',
   description:
-    'Search and filter wholesale car spare parts categories including engine, brakes, clutch, suspension, electrical, filters, cooling, body parts, and accessories at Keval Automobiles, Rajkot.',
+    'Browse Keval Automobiles wholesale four-wheeler spare parts catalogue featuring Monroe, QH Suspension, Uno Minda, Continental, Valeo, Gates, FAG, Spark Minda, NGK, Champion, KBX, and Rane.',
   path: '/products',
   keywords: [
-    'car spare parts catalogue Rajkot',
+    'four-wheeler spare parts catalogue Rajkot',
     'wholesale automobile parts',
-    'brake pads clutch kit engine parts Rajkot',
-    'car filters and suspension supplier',
+    'Monroe Uno Minda Valeo NGK Gates FAG',
+    'car spare parts wholesaler Gujarat',
   ],
 });
 
@@ -53,15 +53,15 @@ export default function ProductsPage() {
 
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-accent-400 mb-3">
             <span className="inline-block w-5 h-0.5 bg-accent-400" />
-            Wholesale Spare Parts
+            Actual Wholesale Product Range
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
             Spare Parts Catalogue
           </h1>
           <p className="mt-3 text-slate-300 max-w-2xl leading-relaxed">
-            Browse representative car spare parts across 9 core automotive categories. Click any
-            item to view details or send a pre-filled WhatsApp enquiry for wholesale pricing and
-            current stock confirmation.
+            Search and filter our four-wheeler spare parts range across 12 leading automotive
+            brands and 7 product categories. Send a pre-filled WhatsApp enquiry for wholesale
+            pricing and availability.
           </p>
         </div>
       </section>

@@ -1,32 +1,36 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
-import { verifiedBrands } from '@/data/brands';
+import { Car, Info, MessageCircle } from 'lucide-react';
+import { brands, vehicleManufacturersCovered } from '@/data/brands';
+import { products } from '@/data/products';
 import { businessInfo } from '@/data/business';
 import { SectionHeading } from '@/components/SectionHeading';
+import { BrandGrid } from '@/components/brands/BrandGrid';
 import { TrackedLink } from '@/components/TrackedLink';
 import { JsonLd } from '@/components/JsonLd';
-import { formatDisplayPhoneWithCode, formatTelHref } from '@/lib/format';
 import { buildWhatsAppUrl, getGeneralEnquiryMessage } from '@/lib/whatsapp';
 import { createPageMetadata, getBreadcrumbSchema } from '@/lib/seo';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Brands We Deal In',
+  title: 'Brands We Deal In — 12 Automotive Spare Parts Manufacturers',
   description:
-    'Verified automotive spare parts brands shown in Keval Automobiles shop photos (UNO MINDA, ROKI). Enquire on WhatsApp for brand-specific availability and wholesale pricing in Rajkot.',
+    'Browse all 12 automotive spare parts brands supplied by Keval Automobiles in Rajkot: Monroe, QH Suspension, Uno Minda, Continental, Valeo, Gates, FAG, Spark Minda, NGK, Champion, KBX, and Rane.',
   path: '/brands',
   keywords: [
-    'UNO MINDA filters Rajkot',
-    'ROKI air filters wholesale',
-    'car spare parts brands Rajkot',
-    'Keval Automobiles brands',
+    'Monroe shock absorbers Rajkot',
+    'Uno Minda spare parts wholesale',
+    'NGK spark plugs Rajkot',
+    'Valeo clutch sets dealer',
+    'Continental belts Gates water pumps',
+    'FAG wheel bearings Rane steering',
   ],
 });
 
 export default function BrandsPage() {
-  const whatsappHref = buildWhatsAppUrl(
-    `Hello ${businessInfo.name}, please confirm which automotive spare parts brands you currently supply in wholesale.`
-  );
+  const productCounts = brands.reduce<Record<string, number>>((acc, brand) => {
+    acc[brand.id] = products.filter((p) => p.brandId === brand.id).length;
+    return acc;
+  }, {});
 
   return (
     <>
@@ -49,120 +53,74 @@ export default function BrandsPage() {
 
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-accent-400 mb-3">
             <span className="inline-block w-5 h-0.5 bg-accent-400" />
-            Verified Brands
+            Our Brand Portfolio
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
             Brands We Deal In
           </h1>
           <p className="mt-3 text-slate-300 max-w-2xl leading-relaxed">
-            To maintain strict accuracy, Keval Automobiles lists only automotive brands that are
-            explicitly confirmed by the business.
+            {businessInfo.name} supplies four-wheeler (car) spare parts from 12 leading
+            automotive manufacturers. Select any brand below to view its exact product range and
+            enquire directly on WhatsApp.
           </p>
         </div>
       </section>
 
-      <section className="py-14 sm:py-20 bg-canvas dark:bg-[#080E1D] min-h-[55vh]">
+      <section className="py-14 sm:py-20 bg-canvas dark:bg-[#080E1D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          {verifiedBrands.length > 0 ? (
-            <>
-              <SectionHeading
-                eyebrow="Observed in Shop Gallery"
-                title="Brands Shown on Our Google Profile"
-                description="These brands appear directly in owner-uploaded photos on the Keval Automobiles Google Business Profile. Contact us directly to confirm all other brands currently supplied in wholesale."
-              />
-              <div
-                className={`mt-10 grid grid-cols-1 gap-6 ${
-                  verifiedBrands.length <= 2 ? 'md:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'
-                }`}
-              >
-                {verifiedBrands.map((brand) => (
-                  <div
-                    key={brand.id}
-                    className="rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="inline-flex items-center rounded-lg bg-brand-50 dark:bg-brand-500/15 border border-brand-100 dark:border-brand-500/30 px-3 py-1.5 text-sm font-bold text-royal-700 dark:text-brand-300 mb-4">
-                        {brand.category}
-                      </div>
-                      <h2 className="text-xl font-extrabold text-navy-900 dark:text-white">{brand.name}</h2>
-                      {brand.description && (
-                        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                          {brand.description}
-                        </p>
-                      )}
-                    </div>
-                    <TrackedLink
-                      href={buildWhatsAppUrl(
-                        `Hello ${businessInfo.name}, I would like to enquire about wholesale availability for ${brand.name} spare parts.`
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      tracking={{ kind: 'whatsapp', location: 'brands_card', label: brand.name }}
-                      className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-whatsapp-600 dark:text-whatsapp-400 hover:text-whatsapp-500 transition-colors"
-                    >
-                      <MessageCircle className="h-4 w-4" />
-                      <span>Enquire for {brand.name}</span>
-                    </TrackedLink>
-                  </div>
-                ))}
-              </div>
-            </>
-          ) : (
-            <div className="max-w-3xl mx-auto rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-8 sm:p-12 text-center shadow-xs">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 dark:bg-brand-500/15 text-royal-700 dark:text-brand-300 border border-brand-100 dark:border-brand-500/25">
-                <ShieldCheck className="h-7 w-7" />
-              </div>
-              <h2 className="mt-6 text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white">
-                Confirmed Brand List Pending Business Update
-              </h2>
-              <p className="mt-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                We do not display unverified brand logos or claim unauthorized dealerships. Once
-                Keval Automobiles confirms the exact OEM and aftermarket brands carried in stock,
-                they will be published right here.
-              </p>
+          <SectionHeading
+            eyebrow="Browse by Manufacturer"
+            title="Select a Brand to Explore Its Products"
+            description="Every brand page lists only the exact product categories supplied by Keval Automobiles for that manufacturer."
+          />
 
-              <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-                <TrackedLink
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  tracking={{ kind: 'whatsapp', location: 'brands_empty_cta' }}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white px-6 py-3.5 text-sm font-bold transition-colors"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Ask Brand Availability on WhatsApp</span>
-                </TrackedLink>
-                <TrackedLink
-                  href={formatTelHref(businessInfo.primaryPhone)}
-                  tracking={{
-                    kind: 'phone',
-                    location: 'brands_empty_cta',
-                    phoneNumber: businessInfo.primaryPhone,
-                  }}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white px-6 py-3.5 text-sm font-bold transition-colors tabular-nums"
-                >
-                  <Phone className="h-4 w-4 text-accent-400" />
-                  <span>Call {formatDisplayPhoneWithCode(businessInfo.primaryPhone)}</span>
-                </TrackedLink>
-              </div>
+          <div className="mt-10">
+            <BrandGrid brands={brands} productCounts={productCounts} />
+          </div>
 
-              <div className="mt-8 pt-6 border-t border-slate-100">
-                <Link
-                  href="/products"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-royal-700 hover:text-accent-600 transition-colors"
-                >
-                  <span>Browse spare parts categories</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+          {/* Four-Wheeler Vehicle Segment Coverage (Honest Disclaimer) */}
+          <div className="mt-16 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-500/15 text-royal-700 dark:text-brand-300 border border-brand-100 dark:border-brand-500/25">
+                <Car className="h-5 w-5" />
+              </div>
+              <div className="flex-1">
+                <h2 className="text-xl font-extrabold text-navy-900 dark:text-white">
+                  Four-Wheeler Manufacturers in Wholesale Trade
+                </h2>
+                <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  We handle wholesale spare part enquiries across multiple passenger car
+                  manufacturers and vehicle segments.
+                </p>
               </div>
             </div>
-          )}
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              {vehicleManufacturersCovered.map((maker) => (
+                <span
+                  key={maker}
+                  className="inline-flex items-center rounded-lg bg-slate-100 dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-navy-900 dark:text-slate-200"
+                >
+                  {maker}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-5 rounded-lg bg-accent-50 dark:bg-accent-500/10 border border-accent-100 dark:border-accent-500/25 px-4 py-3 flex items-start gap-2.5 text-xs text-navy-900 dark:text-slate-200">
+              <Info className="h-4 w-4 text-accent-600 dark:text-accent-400 shrink-0 mt-0.5" />
+              <p className="leading-relaxed">
+                Listing a car manufacturer above does not guarantee every brand or product fits
+                every model. Always share your car make, model, year, and fuel variant to confirm
+                exact compatibility before ordering.
+              </p>
+            </div>
+          </div>
 
           <div className="mt-12 rounded-2xl bg-navy-900 text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
-              <h3 className="text-xl font-bold">Send Your Requirement List Directly</h3>
+              <h3 className="text-xl font-bold">Need Wholesale Rates for Multiple Brands?</h3>
               <p className="mt-1 text-sm text-slate-300">
-                Share vehicle model, year, and part numbers on WhatsApp for wholesale pricing.
+                Send your requirement list on WhatsApp for quick availability and wholesale pricing.
               </p>
             </div>
             <TrackedLink
@@ -170,10 +128,10 @@ export default function BrandsPage() {
               target="_blank"
               rel="noopener noreferrer"
               tracking={{ kind: 'whatsapp', location: 'brands_bottom_banner' }}
-              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-lg bg-accent-500 hover:bg-accent-600 text-white px-5 py-3 text-sm font-bold transition-colors"
+              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white px-5 py-3 text-sm font-bold transition-colors"
             >
               <MessageCircle className="h-4 w-4" />
-              <span>Open WhatsApp</span>
+              <span>Enquire on WhatsApp</span>
             </TrackedLink>
           </div>
         </div>

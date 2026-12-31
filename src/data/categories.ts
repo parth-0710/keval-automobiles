@@ -1,104 +1,82 @@
-import type { CategorySlug, ProductCategory } from '../types';
-import catEngine from '../assets/cat-engine.jpg';
-import catBrakes from '../assets/cat-brakes.jpg';
-import catClutch from '../assets/cat-clutch.jpg';
-import catSuspension from '../assets/cat-suspension.jpg';
-import catElectrical from '../assets/cat-electrical.jpg';
-import catFilters from '../assets/cat-filters.jpg';
-import catCooling from '../assets/cat-cooling.jpg';
-import catBody from '../assets/cat-body.jpg';
-import catAccessories from '../assets/cat-accessories.jpg';
+import type { CategorySlug, ProductCategory } from '@/types/product';
+import prodSuspensionParts from '@/assets/prod-suspension-parts.jpg';
+import catCooling from '@/assets/cat-cooling.jpg';
+import catClutch from '@/assets/cat-clutch.jpg';
+import catBrakes from '@/assets/cat-brakes.jpg';
+import catElectrical from '@/assets/cat-electrical.jpg';
+import prodWheelBearing from '@/assets/prod-wheel-bearing.jpg';
+import prodWiperBlades from '@/assets/prod-wiper-blades.jpg';
 
 export const categories: ProductCategory[] = [
   {
-    id: 'engine-parts',
-    name: 'Engine Parts',
-    shortName: 'Engine',
+    id: 'suspension-steering',
+    slug: 'suspension-steering',
+    name: 'Suspension and Steering',
+    shortName: 'Suspension & Steering',
     description:
-      'Pistons, piston rings, timing gears, gasket sets, valves, mounts, and internal overhaul components.',
-    image: catEngine,
-    iconName: 'Cog',
-    typicalItems: ['Piston & Ring Sets', 'Cylinder Head Gaskets', 'Timing Kits & Belts', 'Engine Mountings'],
+      'Monroe shock absorbers, QH Suspension parts, and Rane steering assemblies for four-wheeler ride stability and handling.',
+    image: prodSuspensionParts,
+    brands: ['monroe', 'qh-suspension', 'rane'],
   },
   {
-    id: 'brake-system',
-    name: 'Brake System Parts',
-    shortName: 'Brakes',
+    id: 'engine-cooling',
+    slug: 'engine-cooling',
+    name: 'Engine and Cooling System',
+    shortName: 'Engine & Cooling',
     description:
-      'Ventilated brake discs, ceramic & semi-metallic brake pads, shoes, calipers, and master cylinders.',
-    image: catBrakes,
-    iconName: 'Disc3',
-    typicalItems: ['Front & Rear Brake Pads', 'Ventilated Disc Rotors', 'Brake Shoes & Drums', 'Master Cylinders'],
+      'Gates water pumps, Continental automotive belts, and Uno Minda filters for reliable four-wheeler engine protection and cooling.',
+    image: catCooling,
+    brands: ['gates', 'continental', 'uno-minda'],
   },
   {
     id: 'clutch-transmission',
-    name: 'Clutch & Transmission Parts',
-    shortName: 'Clutch',
+    slug: 'clutch-transmission',
+    name: 'Clutch and Transmission',
+    shortName: 'Clutch & Transmission',
     description:
-      'Clutch plates, pressure plates, release bearings, flywheels, cables, and drivetrain service kits.',
+      'Valeo clutch sets for smooth engagement and dependable manual-transmission four-wheeler performance.',
     image: catClutch,
-    iconName: 'Settings2',
-    typicalItems: ['Complete Clutch Kits', 'Release Bearings', 'Clutch Cables & Cylinders', 'Drive Shafts & CV Boots'],
+    brands: ['valeo'],
   },
   {
-    id: 'suspension-steering',
-    name: 'Suspension & Steering Parts',
-    shortName: 'Suspension',
+    id: 'brake-system',
+    slug: 'brake-system',
+    name: 'Braking System',
+    shortName: 'Braking System',
     description:
-      'Shock absorbers, struts, lower control arms, ball joints, tie rod ends, stabilizer links, and bushes.',
-    image: catSuspension,
-    iconName: 'SlidersHorizontal',
-    typicalItems: ['Shock Absorbers & Struts', 'Control Arms', 'Tie Rod Ends', 'Link Rods & Bushes'],
+      'Uno Minda brake pads and brake shoes alongside KBX brake oil for four-wheeler stopping safety.',
+    image: catBrakes,
+    brands: ['uno-minda', 'kbx'],
   },
   {
-    id: 'electrical-components',
-    name: 'Electrical Components',
-    shortName: 'Electrical',
+    id: 'electrical-ignition',
+    slug: 'electrical-ignition',
+    name: 'Electrical and Ignition',
+    shortName: 'Electrical & Ignition',
     description:
-      'Alternators, starter motors, ignition coils, spark plugs, sensors, relays, and charging parts.',
+      'NGK and Champion spark plugs and ignition coils, plus Uno Minda headlights and tail lights for four-wheelers.',
     image: catElectrical,
-    iconName: 'Zap',
-    typicalItems: ['Alternator Assemblies', 'Starter Motors', 'Ignition Coils & Plugs', 'Switches & Sensors'],
+    brands: ['ngk', 'champion', 'uno-minda'],
   },
   {
-    id: 'filters-lubricants',
-    name: 'Filters & Lubricants',
-    shortName: 'Filters',
+    id: 'wheel-bearings',
+    slug: 'wheel-bearings',
+    name: 'Wheel and Bearing Components',
+    shortName: 'Wheel Bearings',
     description:
-      'Spin-on oil filters, engine air filters, cabin AC filters, fuel filters, engine oils, and coolants.',
-    image: catFilters,
-    iconName: 'Droplets',
-    typicalItems: ['Oil & Fuel Filters', 'Engine Air Filters', 'Cabin AC Filters', 'Engine Oils & Fluids'],
+      'Precision FAG wheel bearings supplied in wholesale for four-wheeler wheel hub and axle service.',
+    image: prodWheelBearing,
+    brands: ['fag'],
   },
   {
-    id: 'cooling-system',
-    name: 'Cooling System Parts',
-    shortName: 'Cooling',
+    id: 'wiper-visibility',
+    slug: 'wiper-visibility',
+    name: 'Wiper and Visibility',
+    shortName: 'Wiper & Visibility',
     description:
-      'Aluminum radiators, water pumps, thermostat housings, cooling fan assemblies, and coolant hoses.',
-    image: catCooling,
-    iconName: 'Thermometer',
-    typicalItems: ['Radiators & Condensers', 'Water Pumps', 'Thermostat Assemblies', 'Coolant Hoses & Caps'],
-  },
-  {
-    id: 'body-parts',
-    name: 'Body Parts',
-    shortName: 'Body Parts',
-    description:
-      'Headlight and tail lamp assemblies, side mirrors, front grilles, bumpers, fenders, and trim panels.',
-    image: catBody,
-    iconName: 'Car',
-    typicalItems: ['Headlamp & Tail Lamps', 'Side-View Mirrors', 'Front Grilles', 'Bumpers & Hinges'],
-  },
-  {
-    id: 'accessories',
-    name: 'Interior & Exterior Accessories',
-    shortName: 'Accessories',
-    description:
-      'Wiper blades, steering covers, pedal pads, floor mats, bulbs, and everyday car care essentials.',
-    image: catAccessories,
-    iconName: 'Sparkles',
-    typicalItems: ['Frameless Wiper Blades', 'Steering & Pedal Trim', 'Floor Mats & Liners', 'Exterior Mirrors & Clips'],
+      'Spark Minda windshield wiper blades engineered for clear all-weather four-wheeler visibility.',
+    image: prodWiperBlades,
+    brands: ['spark-minda'],
   },
 ];
 
@@ -109,3 +87,7 @@ export const categoriesById: Record<CategorySlug, ProductCategory> = categories.
   },
   {} as Record<CategorySlug, ProductCategory>
 );
+
+export function getCategoryBySlug(slug: string): ProductCategory | undefined {
+  return categories.find((c) => c.slug === slug);
+}

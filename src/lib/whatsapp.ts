@@ -22,9 +22,12 @@ export function getGeneralEnquiryMessage(): string {
   return `Hello ${businessInfo.name}, I would like to enquire about wholesale car spare parts availability and pricing.`;
 }
 
-export function getProductEnquiryMessage(productName: string, sku?: string): string {
-  const ref = sku ? ` (Ref: ${sku})` : '';
-  return `Hello ${businessInfo.name}, I am interested in purchasing ${productName}${ref}. Please share availability and wholesale pricing.`;
+export function getProductEnquiryMessage(productName: string): string {
+  return `Hello ${businessInfo.name}, I am interested in purchasing ${productName}. Please share the availability and wholesale pricing.`;
+}
+
+export function getBrandEnquiryMessage(brandName: string): string {
+  return `Hello ${businessInfo.name}, I am interested in ${brandName} four-wheeler spare parts. Please share availability and wholesale pricing.`;
 }
 
 export function getCategoryEnquiryMessage(categoryName: string): string {
