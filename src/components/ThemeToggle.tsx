@@ -5,7 +5,7 @@ import { Moon, Sun } from 'lucide-react';
 
 const THEME_STORAGE_KEY = 'keval_theme';
 
-export function ThemeToggle({ compact = false }: { compact?: boolean }) {
+export function ThemeToggle() {
   const [isDark, setIsDark] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -25,26 +25,20 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
     }
   };
 
+  const label = mounted && isDark ? 'Switch to light mode' : 'Switch to dark mode';
+
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={mounted && isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      title={mounted && isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-navy-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-brand-500/60 transition-colors cursor-pointer shrink-0 ${
-        compact ? 'h-10 w-10' : 'h-10 w-10 xl:w-auto xl:px-3'
-      }`}
+      aria-label={label}
+      title={label}
+      className="inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-navy-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-brand-500/60 transition-colors cursor-pointer shrink-0"
     >
       {mounted && isDark ? (
-        <>
-          <Sun className="h-4 w-4 text-amber-400 shrink-0" />
-          {!compact && <span className="hidden xl:inline text-xs font-semibold">Light</span>}
-        </>
+        <Sun className="h-4 w-4 text-amber-400 shrink-0" aria-hidden="true" />
       ) : (
-        <>
-          <Moon className="h-4 w-4 text-royal-700 shrink-0" />
-          {!compact && <span className="hidden xl:inline text-xs font-semibold">Dark</span>}
-        </>
+        <Moon className="h-4 w-4 text-royal-700 shrink-0" aria-hidden="true" />
       )}
     </button>
   );

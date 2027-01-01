@@ -123,20 +123,20 @@ export function Navbar() {
           <a
             href={formatTelHref(businessInfo.primaryPhone)}
             onClick={() => trackPhoneClick('header_cta', 'primary_line')}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-navy-900 dark:text-slate-100 hover:border-brand-500 hover:text-royal-700 dark:hover:text-white text-sm font-semibold transition-colors tabular-nums"
+            aria-label={`Call ${formatDisplayPhoneWithCode(businessInfo.primaryPhone)}`}
+            title={`Call ${formatDisplayPhoneWithCode(businessInfo.primaryPhone)}`}
+            className="inline-flex items-center justify-center h-10 w-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-navy-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-brand-500/60 transition-colors shrink-0"
           >
-            <Phone className="h-4 w-4 text-accent-600 dark:text-accent-400" />
-            <span className="hidden xl:inline">{formatDisplayPhoneWithCode(businessInfo.primaryPhone)}</span>
-            <span className="xl:hidden">Call Now</span>
+            <Phone className="h-4 w-4 text-accent-600 dark:text-accent-400" aria-hidden="true" />
           </a>
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick('header_cta')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white text-sm font-semibold shadow-sm transition-colors"
+            className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-whatsapp-600 hover:bg-whatsapp-500 text-white text-sm font-semibold shadow-sm transition-colors"
           >
-            <MessageCircle className="h-4 w-4" />
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>WhatsApp</span>
           </a>
         </div>
@@ -144,7 +144,7 @@ export function Navbar() {
         {/* Mobile Actions */}
         <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
           <span className="md:hidden">
-            <ThemeToggle compact />
+            <ThemeToggle />
           </span>
           <a
             href={whatsappHref}
